@@ -7,37 +7,52 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0055A4">
+    <meta name="theme-color" content="#1E568A">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Polices harmonisées : Outfit (titres) & Inter (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --azur: #0055A4;      
-            --sinople: #228B22;   
-            --argent: #F8F8F8;    
-            --dark: #1a1a1a;
-            --header-h: 80px;
-            --menu-h: 50px;
-            --accent-red: #ff4757;
-            --font-titres: 'Amatic SC', cursive;
-        } 
-
-       body { 
-            margin: 0; 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            color: #333; 
-            overflow-x: hidden; 
-            line-height: 1.6; 
-            scroll-behavior: smooth;
+            --azur: #1E568A;
+            --azur-light: #EBF2F8;
+            --sinople: #2E6F40;
+            --sinople-hover: #235732;
+            --argent: #FAF9F6;
+            --dark: #262A2E;
+            --text-muted: #525860;
+            --header-h: 76px;
+            --menu-h: 48px;
+            --accent-red: #C83E4D;
+            --accent-amber: #E5A93C;
+            --accent-amber-dark: #B96B1B;
+            --accent-sky: #6EC1D8;
+            --font-titres: 'Outfit', sans-serif;
+            --font-texte: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        /* AJOUTE CE BLOC JUSTE ICI : */
+        body { 
+            margin: 0; 
+            font-family: var(--font-texte);
+            font-size: 16.5px;
+            color: var(--dark); 
+            overflow-x: hidden; 
+            line-height: 1.65; 
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
         h1, h2, h3, h4, .section-title {
             font-family: var(--font-titres) !important;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
         }
 
-       /* Fond Parallax (compatible iOS Safari) */
+        /* Fond Parallax (compatible iOS Safari) */
         #bg-parallax {
             position: fixed;
             top: 0;
@@ -49,85 +64,154 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-color: #333;
+            background-color: #262A2E;
         }
         
         /* BANDEAU SUPÉRIEUR */
         .top-header { 
-            background: rgba(26, 26, 26, 0.55) !important; 
-            backdrop-filter: blur(10px);
+            background: rgba(24, 34, 46, 0.78) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             height: var(--header-h); 
-            display: flex; align-items: center; 
+            display: flex; 
+            align-items: center; 
             padding-left: 240px; 
             padding-right: 30px;
-            position: fixed; top: 0; left: 0; right: 0; z-index: 2000; border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 2000; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12); 
             transition: background 0.3s ease;
         }
 
         .welcome-title { 
-            color: #f8f8f8; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin: 0; 
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; 
+            color: var(--argent); 
+            font-size: 1.65rem; 
+            font-weight: 700; 
+            text-transform: none; 
+            letter-spacing: 0.4px; 
+            margin: 0; 
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            white-space: nowrap; 
         }
 
         /* LIENS DU TOP HEADER */
         .top-right-link { margin-left: auto; }
-        .nav-link-top { color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; transition: 0.3s; text-shadow: -1px -1px 0 #1a1a1a, 1px -1px 0 #1a1a1a, -1px 1px 0 #1a1a1a, 1px 1px 0 #1a1a1a, 0px 2px 4px rgba(0, 0, 0, 0.8); }
-        .nav-link-idea { color: #ffbc00 !important; }
-        .nav-link-allo { color: #55b4d4 !important; }
-        .nav-link-idea:hover, .nav-link-allo:hover { filter: brightness(1.2); }
+        .nav-link-top { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            text-transform: none; 
+            font-size: 0.88rem; 
+            letter-spacing: 0.3px; 
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: 0.25s ease; 
+            text-shadow: none; 
+        }
+        .nav-link-idea { color: var(--accent-amber) !important; }
+        .nav-link-allo { color: var(--accent-sky) !important; }
+        .nav-link-idea:hover, .nav-link-allo:hover { 
+            background: rgba(255, 255, 255, 0.16);
+            filter: brightness(1.08); 
+        }
         
         /* BARRE MENU PRINCIPAL */
         .sub-header { 
-            background: rgba(42, 42, 42, 0.55) !important; 
-            backdrop-filter: blur(10px);
+            background: rgba(32, 45, 60, 0.75) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             height: var(--menu-h); 
-            display: flex; justify-content: center; align-items: center; 
-            position: fixed; top: var(--header-h); left: 0; right: 0; 
-            z-index: 1900; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-bottom: 3px solid var(--azur); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: fixed; 
+            top: var(--header-h); 
+            left: 0; 
+            right: 0; 
+            z-index: 1900; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15); 
         }
 
-       .nav-menu { 
-    display: flex; 
-    align-items: center; 
-    gap: 25px; 
-    justify-content: center; 
-    width: 100%; 
-    padding-left: 0; 
-    padding-right: 0; 
-    box-sizing: border-box; 
-}
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 18px; 
+            justify-content: center; 
+            width: 100%; 
+            padding-left: 0; 
+            padding-right: 0; 
+            box-sizing: border-box; 
+        }
+
         .nav-link { 
-            color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 15px; padding: 5px 8px; transition: 0.3s; text-shadow: 0 2px 4px rgba(0,0,0,0.8); display: inline-flex; align-items: center; 
+            color: rgba(255, 255, 255, 0.92); 
+            text-decoration: none; 
+            font-weight: 600; 
+            text-transform: none; 
+            font-size: 0.92rem; 
+            letter-spacing: 0.2px;
+            padding: 6px 14px; 
+            border-radius: 6px;
+            transition: 0.25s ease; 
+            text-shadow: none; 
+            display: inline-flex; 
+            align-items: center; 
         }
 
         .nav-link:hover, .nav-link.active { 
-            color: var(--sinople); 
-            border-bottom: 3px solid var(--sinople);
+            color: #ffffff; 
+            background: rgba(255, 255, 255, 0.14);
         }
 
         .mobile-only-link { display: none !important; }
 
         /* GRAND BLASON */
         .logo-box { 
-            position: fixed; top: 5px; left: 20px; z-index: 3000; width: 180px; 
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); transition: 0.3s;
+            position: fixed; 
+            top: 5px; 
+            left: 20px; 
+            z-index: 3000; 
+            width: 175px; 
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)); 
+            transition: 0.3s;
         }
 
         .logo-box img { width: 100%; height: auto; }
 
         /* ICÔNE HAMBURGER */
         .burger-icon {
-            display: none; flex-direction: column; justify-content: space-between; width: 35px; height: 25px; cursor: pointer; position: absolute; right: 25px; top: 27px; z-index: 3100;
+            display: none; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            width: 32px; 
+            height: 22px; 
+            cursor: pointer; 
+            position: absolute; 
+            right: 25px; 
+            top: 27px; 
+            z-index: 3100;
         }
 
         .burger-icon span {
-            display: block; height: 4px; width: 100%; background-color: white; border-radius: 4px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            display: block; 
+            height: 3px; 
+            width: 100%; 
+            background-color: white; 
+            border-radius: 4px; 
+            transition: 0.3s; 
         }
 
-        .burger-icon.active span:nth-child(1) { transform: translateY(10.5px) rotate(45deg); }
+        .burger-icon.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
         .burger-icon.active span:nth-child(2) { opacity: 0; }
-        .burger-icon.active span:nth-child(3) { transform: translateY(-10.5px) rotate(-45deg); }
+        .burger-icon.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
 
         /* CONTENEUR PRINCIPAL */
         .main-content { 
@@ -140,56 +224,317 @@
 
         /* SYSTÈME DE CARTES DE NAVIGATION INTERNE (Sommaire) */
         .quick-links { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: -50px auto 450px; padding: 0 20px; position: relative; z-index: 60; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+            gap: 16px; 
+            max-width: 1080px; 
+            margin: -50px auto 450px; 
+            padding: 0 20px; 
+            position: relative; 
+            z-index: 60; 
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-top: 10px;
+            }
+            .quick-links {
+                margin-bottom: 300px;
+            }
         }
 
         .link-card { 
-            background: white; padding: 20px 10px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-decoration: none; color: var(--dark); font-weight: 800; text-transform: uppercase; font-size: 0.8rem; text-align: center; border-bottom: 4px solid var(--azur); display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s; 
+            background: rgba(255, 255, 255, 0.92); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px 14px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-bottom: 4px solid var(--azur); 
+            box-shadow: 0 10px 25px rgba(24, 34, 46, 0.12); 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.92rem; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 10px; 
+            transition: 0.25s ease; 
         }
 
         .link-card:hover { 
-            transform: translateY(-5px); border-color: var(--sinople); box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: translateY(-4px); 
+            border-bottom-color: var(--sinople); 
+            box-shadow: 0 14px 30px rgba(24, 34, 46, 0.16);
         }
 
-        .link-card i { font-size: 1.6rem; color: var(--azur); }
+        .link-card i { font-size: 1.5rem; color: var(--azur); transition: color 0.25s ease; }
         .link-card:hover i { color: var(--sinople); }
 
-        /* CONTENEUR BLANC DU CONTENU */
-        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; background: rgba(248, 248, 248, 0.65); backdrop-filter: blur(10px); border-radius: 20px; box-sizing: border-box; 
-                   }
+        /* CONTENEUR DU CONTENU */
+        .container { 
+            max-width: 1080px; 
+            margin: 0 auto; 
+            padding: 48px 32px; 
+            background: rgba(250, 249, 246, 0.88); 
+            backdrop-filter: blur(14px); 
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(24, 34, 46, 0.14);
+            box-sizing: border-box; 
+        }
 
-        .section-padding { padding: 60px 0 40px; border-bottom: 1px solid #eee; scroll-margin-top: 150px; }
+        .section-padding { 
+            padding: 52px 0 44px; 
+            border-bottom: 1px solid rgba(38, 42, 46, 0.08); 
+            scroll-margin-top: 150px; 
+        }
 
-        .section-title { font-size: 4rem; color: var(--dark); margin-bottom: 20px; text-transform: uppercase; font-weight: 900; text-align: center; }
+        .section-padding:first-child {
+            padding-top: 16px;
+        }
+
+        .section-title { 
+            font-size: clamp(1.85rem, 3vw, 2.3rem); 
+            color: var(--dark); 
+            margin-top: 0;
+            margin-bottom: 24px; 
+            text-transform: none; 
+            font-weight: 700; 
+            text-align: center; 
+        }
 
         .territory-placeholder {
-            background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-left: 5px solid #ccc; text-align: left; margin-top: 15px;
+            background: rgba(255, 255, 255, 0.94); 
+            padding: 32px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(38, 42, 46, 0.06);
+            border-left: 4px solid var(--azur); 
+            box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06); 
+            text-align: left; 
+            margin-top: 16px;
         }
+
+        .intro-text {
+            margin-top: 0;
+            margin-bottom: 22px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .intro-text strong {
+            color: var(--dark);
+        }
+
+        .info-box {
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+        }
+
+        .info-box-azur {
+            background: rgba(30, 86, 138, 0.05);
+            border-left: 4px solid var(--azur);
+        }
+
+        .info-box-sinople {
+            background: rgba(46, 111, 64, 0.06);
+            border-left: 4px solid var(--sinople);
+        }
+
+        .info-box-amber {
+            background: rgba(229, 169, 60, 0.09);
+            border-left: 4px solid var(--accent-amber);
+        }
+
+        .info-box-title {
+            margin: 0 0 10px;
+            font-family: var(--font-titres);
+            font-weight: 700;
+            font-size: 1.08rem;
+        }
+
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        .info-box li {
+            margin-bottom: 6px;
+        }
+
+        .info-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .sub-table-title {
+            margin: 24px 0 14px;
+            color: var(--dark);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            border: 1px solid rgba(38, 42, 46, 0.08);
+            box-shadow: 0 4px 14px rgba(24, 34, 46, 0.04);
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .styled-table th {
+            padding: 13px 16px;
+            color: white;
+            font-family: var(--font-titres);
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .styled-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(38, 42, 46, 0.07);
+        }
+
+        .styled-table tbody tr:nth-child(even) {
+            background: rgba(235, 242, 248, 0.32);
+        }
+
+        .styled-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-titres);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 11px 20px;
+            border-radius: 30px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        .btn-azur { background: var(--azur); box-shadow: 0 4px 12px rgba(30, 86, 138, 0.22); }
+        .btn-sinople { background: var(--sinople); box-shadow: 0 4px 12px rgba(46, 111, 64, 0.22); }
+        .btn-dark { background: #333B44; box-shadow: 0 4px 12px rgba(24, 34, 46, 0.2); }
 
         /* --- BOUTON RETOUR EN HAUT --- */
         #back-to-top { 
-            position: fixed; bottom: 25px; right: 25px; background: var(--sinople); color: white; padding: 12px 20px; border-radius: 30px; display: none; align-items: center; gap: 8px; cursor: pointer; z-index: 5000; border: 2px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; transition: transform 0.2s, background 0.2s;
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            background: var(--sinople); 
+            color: white; 
+            padding: 12px 20px; 
+            border-radius: 30px; 
+            display: none; 
+            align-items: center; 
+            gap: 8px; 
+            cursor: pointer; 
+            z-index: 5000; 
+            border: 2px solid rgba(255, 255, 255, 0.85); 
+            box-shadow: 0 6px 18px rgba(24, 34, 46, 0.22); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            letter-spacing: 0.3px; 
+            transition: transform 0.2s, background 0.2s;
         }
-        #back-to-top:hover { transform: translateY(-3px); background: #1a6e1a; }
+        #back-to-top:hover { transform: translateY(-3px); background: var(--sinople-hover); }
 
-        footer { background: var(--dark); color: #ccc; padding: 40px 0 30px; border-top: 8px solid var(--azur); text-align: center; position: relative; z-index: 10;}
+        footer { 
+            background: #1C242E; 
+            color: #B8C0C8; 
+            padding: 50px 0 30px; 
+            border-top: 5px solid var(--azur); 
+            text-align: center; 
+            position: relative; 
+            z-index: 10;
+        }
 
         /* RESPONSIVE MOBILE */
         @media (max-width: 1150px) {
             .burger-icon { display: flex !important; }
             .top-left-link, .top-right-link { display: none !important; }
             .mobile-only-link { display: flex !important; margin-top: 15px; }
-            .sub-header { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; pointer-events: none; }
+            .sub-header { 
+                background: transparent !important; 
+                border: none !important; 
+                box-shadow: none !important; 
+                backdrop-filter: none !important; 
+                -webkit-backdrop-filter: none !important;
+                pointer-events: none; 
+            }
             
-            .nav-menu { pointer-events: auto !important; flex-direction: column !important; position: fixed !important; top: 0 !important; right: -300px; width: 250px !important; height: 100vh !important; background: rgba(26, 26, 26, 0.95) !important; backdrop-filter: blur(15px) !important; padding-top: 100px !important; padding-left: 0 !important; padding-right: 0 !important; transition: 0.3s !important; border-left: 3px solid var(--azur) !important; align-items: flex-start !important; z-index: 2500; }
+            .nav-menu { 
+                pointer-events: auto !important; 
+                flex-direction: column !important; 
+                position: fixed !important; 
+                top: 0 !important; 
+                right: -300px; 
+                width: 260px !important; 
+                height: 100vh !important; 
+                background: rgba(24, 34, 46, 0.96) !important; 
+                backdrop-filter: blur(15px) !important; 
+                -webkit-backdrop-filter: blur(15px) !important;
+                padding-top: 100px !important; 
+                padding-left: 0 !important; 
+                padding-right: 0 !important; 
+                transition: 0.3s !important; 
+                border-left: 3px solid var(--azur) !important; 
+                align-items: flex-start !important; 
+                gap: 0 !important;
+                z-index: 2500; 
+                overflow-y: auto;
+            }
             .nav-menu.active { right: 0 !important; }
-            .nav-link { font-size: 1.1rem !important; padding: 20px 30px !important; width: 100% !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; box-sizing: border-box !important; }
+            .nav-link { 
+                font-size: 1.05rem !important; 
+                padding: 15px 30px !important; 
+                width: 100% !important; 
+                border-bottom: 1px solid rgba(255,255,255,0.08) !important; 
+                border-radius: 0 !important;
+                box-sizing: border-box !important; 
+            }
             
-            .logo-box { width: 100px !important; top: 10px !important; left: 10px !important; }
-            .welcome-title { position: static !important; transform: none !important; font-size: 1.3rem !important; margin-left: 110px !important; text-align: left; white-space: normal; }
+            .logo-box { width: 96px !important; top: 10px !important; left: 10px !important; }
+            .welcome-title { position: static !important; transform: none !important; font-size: 1.25rem !important; margin-left: 112px !important; text-align: left; white-space: normal; }
             .top-header { justify-content: flex-start; padding-left: 0; padding-right: 0; }
             .hero-spacer { height: 120px !important; }
             .quick-links { margin-top: 20px !important; }
+            .container { padding: 32px 18px; border-radius: 18px; }
+            .territory-placeholder { padding: 24px 18px; }
         }
     </style>
 </head>
@@ -205,31 +550,33 @@
         </div>
         
         <div class="top-left-link">
-            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
+            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
         </div>
         
         <h1 class="welcome-title">Bienvenue à Boisset</h1>
         
         <div class="top-right-link">
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </header>
 
     <nav class="sub-header">
         <div class="nav-menu" id="mobileMenu">
-           <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
-<a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
-<a href="services.html" class="nav-link" onclick="toggleMenu()">Services</a>
-<a href="activites.html" class="nav-link active" onclick="toggleMenu()">Activités</a>
-<a href="vie-locale.html" class="nav-link" onclick="toggleMenu()">Vie locale</a>
+            <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
+            <a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
+            <a href="services.html" class="nav-link" onclick="toggleMenu()">Services</a>
+            <a href="activites.html" class="nav-link active" onclick="toggleMenu()">Activités</a>
+            <a href="vie-locale.html" class="nav-link" onclick="toggleMenu()">Vie locale</a>
             
-            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </nav>
 
     <div class="logo-box">
-        <img src="blason.png" alt="Blason de Boisset">
+        <a href="index.html">
+            <img src="blason.png" alt="Blason de Boisset">
+        </a>
     </div>
 
     <button id="back-to-top" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i> Retour en haut</button>
@@ -244,7 +591,7 @@
             <a href="#geographie" class="link-card"><i class="fa-solid fa-earth-europe"></i>Géographie</a>
             <a href="#sentiers-decouverte" class="link-card"><i class="fa-solid fa-route"></i>Sentiers de découverte</a>
             <a href="#album-photo" class="link-card"><i class="fa-solid fa-images"></i>Album photo</a>
-            <a href="#a-proximite" class="link-card"><i class="fa-solid fa-map-location-dot"></i>A Proximité</a>
+            <a href="#a-proximite" class="link-card"><i class="fa-solid fa-map-location-dot"></i>À Proximité</a>
         </section>
 
         <main class="container">
@@ -252,220 +599,212 @@
             <section id="histoire" class="section-padding">
                 <h2 class="section-title">Histoire</h2>
                 <div class="territory-placeholder">
-                   <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                    Commune rurale de <strong>14 km²</strong> (code postal <strong>43500</strong>) au sein des Marches du Velay-Rochebaron, <strong>Boisset</strong> tire son nom du latin <em>Boschetum</em> («&nbsp;petit bois&nbsp;») ou <em>Buxetum</em> («&nbsp;lieu couvert de buis&nbsp;»), en écho à ses reliefs boisés et rocheux où s'est développé un habitat traditionnellement dispersé.
-                </p>
-
-                <div style="background: #f8fafc; border-left: 4px solid var(--azur); border-radius: 6px; padding: 15px 18px; margin-bottom: 20px;">
-                    <p style="margin: 0 0 8px; font-weight: 700; color: var(--azur);">
-                        <i class="fa-solid fa-landmark"></i> Repères historiques &amp; démographiques
+                    <p class="intro-text">
+                        Commune rurale de <strong>14 km²</strong> (code postal <strong>43500</strong>) au sein des Marches du Velay-Rochebaron, <strong>Boisset</strong> tire son nom du latin <em>Boschetum</em> («&nbsp;petit bois&nbsp;») ou <em>Buxetum</em> («&nbsp;lieu couvert de buis&nbsp;»), en écho à ses reliefs boisés et rocheux où s'est développé un habitat traditionnellement dispersé.
                     </p>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                        <li><strong>XII<sup>e</sup> siècle – Église Saint-Pierre :</strong> édifice roman classé au titre des Monuments Historiques en 1993.</li>
-                        <li><strong>1916 – Barrage de Passouïra :</strong> ouvrage hydraulique témoignant de l'aménagement du territoire.</li>
-                        <li><strong>1914–1918 – Mémoire locale :</strong> hommage aux habitants de la commune tombés lors de la Première Guerre mondiale.</li>
-                        <li><strong>Démographie :</strong> après un long recul depuis la fin du XIX<sup>e</sup> siècle (marqué par rapport à 1876), le village enregistre un renouveau récent avec <strong>394 habitants</strong>.</li>
-                    </ul>
-                </div>
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                    <a href="https://www.archives43.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                        <i class="fa-solid fa-scroll"></i> Archives départementales 43 &amp; cadastre <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                    </a>
-                    <a href="https://pop.culture.gouv.fr/notice/merimee/PA00092607" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                        <i class="fa-solid fa-church"></i> Notice Monument Historique (Église) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                    </a>
-                </div>
-            </div>
+                    <div class="info-box info-box-azur">
+                        <p class="info-box-title" style="color: var(--azur);">
+                            <i class="fa-solid fa-landmark"></i> Repères historiques &amp; démographiques
+                        </p>
+                        <ul>
+                            <li><strong>XII<sup>e</sup> siècle – Église Saint-Pierre :</strong> édifice roman classé au titre des Monuments Historiques en 1993.</li>
+                            <li><strong>1916 – Barrage de Passouïra :</strong> ouvrage hydraulique témoignant de l'aménagement du territoire.</li>
+                            <li><strong>1914–1918 – Mémoire locale :</strong> hommage aux habitants de la commune tombés lors de la Première Guerre mondiale.</li>
+                            <li><strong>Démographie :</strong> après un long recul depuis la fin du XIX<sup>e</sup> siècle (marqué par rapport à 1876), le village enregistre un renouveau récent avec <strong>394 habitants</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="btn-group">
+                        <a href="https://www.archives43.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-azur">
+                            <i class="fa-solid fa-scroll"></i> Archives départementales 43 &amp; cadastre <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://pop.culture.gouv.fr/notice/merimee/PA00092607" target="_blank" rel="noopener noreferrer" class="btn-pill btn-sinople">
+                            <i class="fa-solid fa-church"></i> Notice Monument Historique (Église) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                    </div>
                 </div>
             </section>
 
             <section id="patrimoine" class="section-padding">
                 <h2 class="section-title">Patrimoine</h2>
                 <div class="territory-placeholder" style="border-left-color: var(--sinople);">
-                    <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                        <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                            Le patrimoine de <strong>Boisset</strong> allie architecture religieuse, savoir-faire artisanal et génie hydraulique. En <strong>2026</strong>, la commune a d'ailleurs engagé un inventaire complet de son patrimoine bâti afin d'en préserver et valoriser les richesses locales.
+                    <p class="intro-text">
+                        Le patrimoine de <strong>Boisset</strong> allie architecture religieuse, savoir-faire artisanal et génie hydraulique. En <strong>2026</strong>, la commune a d'ailleurs engagé un inventaire complet de son patrimoine bâti afin d'en préserver et valoriser les richesses locales.
+                    </p>
+
+                    <div class="info-box info-box-sinople">
+                        <p class="info-box-title" style="color: var(--sinople);">
+                            <i class="fa-solid fa-monument"></i> Les édifices remarquables du village
                         </p>
+                        <ul>
+                            <li><strong>Église Saint-Pierre (XII<sup>e</sup> siècle) :</strong> édifice d'origine romane lié à l'abbaye de Vorey, inscrit aux Monuments historiques en 1993.</li>
+                            <li><strong>Chapelle Saint-Roch :</strong> chapelle locale abritant de remarquables ferronneries forgées par le Père Collard.</li>
+                            <li><strong>La Forge de Boisset :</strong> ancien atelier familial restauré en espace d'exposition sur le travail du fer et la mémoire du village.</li>
+                            <li><strong>Barrage de Passouïra (1916) :</strong> ouvrage hydraulique historique implanté sur l'Ance du Nord.</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--sinople); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--sinople);">
-                                <i class="fa-solid fa-monument"></i> Les édifices remarquables du village
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Église Saint-Pierre (XII<sup>e</sup> siècle) :</strong> édifice d'origine romane lié à l'abbaye de Vorey, inscrit aux Monuments historiques en 1993.</li>
-                                <li><strong>Chapelle Saint-Roch :</strong> chapelle locale abritant de remarquables ferronneries forgées par le Père Collard.</li>
-                                <li><strong>La Forge de Boisset :</strong> ancien atelier familial restauré en espace d'exposition sur le travail du fer et la mémoire du village.</li>
-                                <li><strong>Barrage de Passouïra (1916) :</strong> ouvrage hydraulique historique implanté sur l'Ance du Nord.</li>
-                            </ul>
-                        </div>
+                    <div class="info-box info-box-azur">
+                        <p class="info-box-title" style="color: var(--azur);">
+                            <i class="fa-solid fa-compass"></i> À découvrir tout autour, entre Velay et Forez
+                        </p>
+                        <ul>
+                            <li><strong>Château de Rochebaron (Bas-en-Basset) :</strong> forteresse médiévale (XII<sup>e</sup>–XVI<sup>e</sup> s.) dominant les gorges de la Loire avec donjon de 25 m, musées et volerie de rapaces (d'avril à octobre). Sélectionné par la Mission Patrimoine 2026. Accès à pied (1 km / 20–25 min).</li>
+                            <li><strong>Moulin de Vignal (Apinac, 42) :</strong> moulin à eau de 1783 encore en activité dans la vallée de l'Andrable (meules à farine, moulin à huile, battoir à trèfle), visites guidées et ateliers pain/biscuits.</li>
+                            <li><strong>À proximité immédiate :</strong> bourg fortifié, château et portes anciennes à <strong>Saint-Pal-de-Chalencon</strong> ; vestiges féodaux, pont médiéval et église Saint-Jean-Baptiste à <strong>Tiranges</strong>.</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--azur); border-radius: 6px; padding: 15px 18px; margin-bottom: 20px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--azur);">
-                                <i class="fa-solid fa-compass"></i> À découvrir tout autour, entre Velay et Forez
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Château de Rochebaron (Bas-en-Basset) :</strong> forteresse médiévale (XII<sup>e</sup>–XVI<sup>e</sup> s.) dominant les gorges de la Loire avec donjon de 25 m, musées et volerie de rapaces (d'avril à octobre). Sélectionné par la Mission Patrimoine 2026. Accès à pied (1 km / 20–25 min).</li>
-                                <li><strong>Moulin de Vignal (Apinac, 42) :</strong> moulin à eau de 1783 encore en activité dans la vallée de l'Andrable (meules à farine, moulin à huile, battoir à trèfle), visites guidées et ateliers pain/biscuits.</li>
-                                <li><strong>À proximité immédiate :</strong> bourg fortifié, château et portes anciennes à <strong>Saint-Pal-de-Chalencon</strong> ; vestiges féodaux, pont médiéval et église Saint-Jean-Baptiste à <strong>Tiranges</strong>.</li>
-                            </ul>
-                        </div>
-
-                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                            <a href="https://www.chateau-rochebaron.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                                <i class="fa-brands fa-fort-awesome"></i> Château de Rochebaron <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://www.moulindevignal.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-gear"></i> Moulin de Vignal <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://www.fondation-patrimoine.org/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-landmark-flag"></i> Mission Patrimoine <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                        </div>
+                    <div class="btn-group">
+                        <a href="https://www.chateau-rochebaron.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-azur">
+                            <i class="fa-brands fa-fort-awesome"></i> Château de Rochebaron <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://www.moulindevignal.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-sinople">
+                            <i class="fa-solid fa-gear"></i> Moulin de Vignal <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://www.fondation-patrimoine.org/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">
+                            <i class="fa-solid fa-landmark-flag"></i> Mission Patrimoine <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
                     </div>
                 </div>
             </section>
 
-           <section id="geographie" class="section-padding">
+            <section id="geographie" class="section-padding">
                 <h2 class="section-title">Géographie</h2>
                 <div class="territory-placeholder">
-                    <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                        <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                            Située en Haute-Loire (code INSEE <strong>43034</strong>, arrondissement d'Yssingeaux, canton de Bas-en-Basset), <strong>Boisset</strong> s'étend sur <strong>14,04 km²</strong> (1 404 ha) sur un plateau granitique des monts du Velay entaillé de gorges profondes. La commune compte désormais <strong>402 habitants en 2026</strong> (les <em>Boissetous</em>), confirmant un net renouveau démographique.
+                    <p class="intro-text">
+                        Située en Haute-Loire (code INSEE <strong>43034</strong>, arrondissement d'Yssingeaux, canton de Bas-en-Basset), <strong>Boisset</strong> s'étend sur <strong>14,04 km²</strong> (1 404 ha) sur un plateau granitique des monts du Velay entaillé de gorges profondes. La commune compte désormais <strong>402 habitants en 2026</strong> (les <em>Boissetous</em>), confirmant un net renouveau démographique.
+                    </p>
+
+                    <div class="info-box info-box-azur">
+                        <p class="info-box-title" style="color: var(--azur);">
+                            <i class="fa-solid fa-mountain-sun"></i> Relief, climat &amp; hydrographie
                         </p>
+                        <ul>
+                            <li><strong>Altitude &amp; dénivelé :</strong> 354 mètres d'amplitude, du fond des gorges à <strong>590 m</strong> jusqu'aux hauteurs du plateau à <strong>944 m</strong> (altitude moyenne : 838 m, coordonnées : 45° 19′ 26″ N, 03° 58′ 58″ E).</li>
+                            <li><strong>Paysage &amp; climat :</strong> marges montagnardes du Massif central mêlant plateaux agricoles ouverts (54,8 %) et versants boisés escarpés (45,2 % de forêts).</li>
+                            <li><strong>Bassin de la Loire :</strong> ruisseaux torrentiels entaillant le socle granitique et vallée de l'Ance (barrage hydroélectrique de Passouïra, 1916).</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--azur); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--azur);">
-                                <i class="fa-solid fa-mountain-sun"></i> Relief, climat &amp; hydrographie
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Altitude &amp; dénivelé :</strong> 354 mètres d'amplitude, du fond des gorges à <strong>590 m</strong> jusqu'aux hauteurs du plateau à <strong>944 m</strong> (altitude moyenne : 838 m, coordonnées : 45° 19′ 26″ N, 03° 58′ 58″ E).</li>
-                                <li><strong>Paysage &amp; climat :</strong> marges montagnardes du Massif central mêlant plateaux agricoles ouverts (54,8 %) et versants boisés escarpés (45,2 % de forêts).</li>
-                                <li><strong>Bassin de la Loire :</strong> ruisseaux torrentiels entaillant le socle granitique et vallée de l'Ance (barrage hydroélectrique de Passouïra, 1916).</li>
-                            </ul>
-                        </div>
+                    <div class="info-box info-box-sinople">
+                        <p class="info-box-title" style="color: var(--sinople);">
+                            <i class="fa-solid fa-house-chimney"></i> Habitat dispersé &amp; territoire de proximité
+                        </p>
+                        <ul>
+                            <li><strong>Hameaux &amp; résidences :</strong> autour du bourg perché sur le plateau, l'habitat se répartit en de nombreux hameaux. Sur environ 265 logements, plus de 35 % sont des résidences secondaires.</li>
+                            <li><strong>Rattachements :</strong> Communauté de Communes des Marches du Velay-Rochebaron, bassin de vie de Craponne-sur-Arzon et zone d'emploi des Sources de la Loire.</li>
+                            <li><strong>Communes voisines :</strong> Tiranges (~2,1 km), Saint-Pal-de-Chalencon (~4,3 km), Valprivas (~5,1 km) et Saint-André-de-Chalencon (~5,5 km).</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--sinople); border-radius: 6px; padding: 15px 18px; margin-bottom: 20px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--sinople);">
-                                <i class="fa-solid fa-house-chimney"></i> Habitat dispersé &amp; territoire de proximité
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Hameaux &amp; résidences :</strong> autour du bourg perché sur le plateau, l'habitat se répartit en de nombreux hameaux. Sur environ 265 logements, plus de 35 % sont des résidences secondaires.</li>
-                                <li><strong>Rattachements :</strong> Communauté de Communes des Marches du Velay-Rochebaron, bassin de vie de Craponne-sur-Arzon et zone d'emploi des Sources de la Loire.</li>
-                                <li><strong>Communes voisines :</strong> Tiranges (~2,1 km), Saint-Pal-de-Chalencon (~4,3 km), Valprivas (~5,1 km) et Saint-André-de-Chalencon (~5,5 km).</li>
-                            </ul>
-                        </div>
-
-                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                            <a href="https://www.insee.fr/fr/statistiques/2011101?geo=COM-43034" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                                <i class="fa-solid fa-chart-column"></i> Dossier complet INSEE <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://fr.wikipedia.org/wiki/Boisset_(Haute-Loire)" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-brands fa-wikipedia-w"></i> Article Wikipédia <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://fr-fr.topographic-map.com/map-4m751/Boisset/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-layer-group"></i> Carte topographique <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                        </div>
+                    <div class="btn-group">
+                        <a href="https://www.insee.fr/fr/statistiques/2011101?geo=COM-43034" target="_blank" rel="noopener noreferrer" class="btn-pill btn-azur">
+                            <i class="fa-solid fa-chart-column"></i> Dossier complet INSEE <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://fr.wikipedia.org/wiki/Boisset_(Haute-Loire)" target="_blank" rel="noopener noreferrer" class="btn-pill btn-sinople">
+                            <i class="fa-brands fa-wikipedia-w"></i> Article Wikipédia <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://fr-fr.topographic-map.com/map-4m751/Boisset/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">
+                            <i class="fa-solid fa-layer-group"></i> Carte topographique <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
                     </div>
                 </div>
             </section>
 
-       <section id="sentiers-decouverte" class="section-padding">
+            <section id="sentiers-decouverte" class="section-padding">
                 <h2 class="section-title">Sentiers de découverte</h2>
                 <div class="territory-placeholder" style="border-left-color: var(--sinople);">
-                    <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                        <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                            <strong>Boisset</strong> offre une belle palette d'itinéraires balisés reliant le plateau agricole aux gorges sauvages de l'Ance, ponctués de sites naturels, de points de vue dégagés et d'un petit patrimoine rural préservé.
+                    <p class="intro-text">
+                        <strong>Boisset</strong> offre une belle palette d'itinéraires balisés reliant le plateau agricole aux gorges sauvages de l'Ance, ponctués de sites naturels, de points de vue dégagés et d'un petit patrimoine rural préservé.
+                    </p>
+
+                    <div class="info-box info-box-sinople">
+                        <p class="info-box-title" style="color: var(--sinople);">
+                            <i class="fa-solid fa-tree"></i> Sites naturels, gorges &amp; balades découvertes
                         </p>
+                        <ul>
+                            <li><strong>Sentier de l'Ermite (Chemin de découverte) :</strong> parcours d'interprétation de niveau moyen longeant l'étang de Boisset pour descendre vers les ruines d'un ancien ermitage et le <strong>barrage de Passouïra</strong> (1916, 21 m de haut, lac de retenue de 6 ha prisé pour la pêche au fond des gorges de l'Ance).</li>
+                            <li><strong>Boucle de Boisset et du Saut du Bezan :</strong> itinéraire intermédiaire de <strong>13,1 km</strong> (environ 4 h, 442 m D+) au départ du bourg reliant les hameaux ruraux jusqu'à la cascade du Saut du Bezan et aux panoramas escarpés de l'Ance et de l'Andrable.</li>
+                            <li><strong>Arboretum « Les Baies de Plafoury » :</strong> au lieu-dit <em>Les Pichiers</em> près du bourg perché, cet espace ombragé en accès libre réunit parcours botanique, tables de pique-nique et jeux pour enfants dans une ambiance calme.</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--sinople); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--sinople);">
-                                <i class="fa-solid fa-tree"></i> Sites naturels, gorges &amp; balades découvertes
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Sentier de l'Ermite (Chemin de découverte) :</strong> parcours d'interprétation de niveau moyen longeant l'étang de Boisset pour descendre vers les ruines d'un ancien ermitage et le <strong>barrage de Passouïra</strong> (1916, 21 m de haut, lac de retenue de 6 ha prisé pour la pêche au fond des gorges de l'Ance).</li>
-                                <li><strong>Boucle de Boisset et du Saut du Bezan :</strong> itinéraire intermédiaire de <strong>13,1 km</strong> (environ 4 h, 442 m D+) au départ du bourg reliant les hameaux ruraux jusqu'à la cascade du Saut du Bezan et aux panoramas escarpés de l'Ance et de l'Andrable.</li>
-                                <li><strong>Arboretum « Les Baies de Plafoury » :</strong> au lieu-dit <em>Les Pichiers</em> près du bourg perché, cet espace ombragé en accès libre réunit parcours botanique, tables de pique-nique et jeux pour enfants dans une ambiance calme.</li>
-                            </ul>
-                        </div>
+                    <div class="info-box info-box-azur">
+                        <p class="info-box-title" style="color: var(--azur);">
+                            <i class="fa-solid fa-route"></i> Patrimoine, hameaux &amp; circuits PR
+                        </p>
+                        <ul>
+                            <li><strong>La balade de Boschetum (jeu de piste familial) :</strong> parcours ludique autour du bourg pour aider un lutin à retrouver son lieu de vie grâce à des énigmes. Livrets gratuits (4–6 ans et 7–9 ans) disponibles à la mairie de Boisset ou à l'Office de Tourisme.</li>
+                            <li><strong>Circuit de Saint-Roch (PR 442) :</strong> boucle de difficulté moyenne à travers les hameaux (La Rochette, Combreaux, Cerces…) à la découverte de la chapelle Saint-Roch, des fours à pain, lavoirs, croix-oratoire de Boisset-Haut et maison de Béate.</li>
+                            <li><strong>Les Gorges de l'Ance (PR 198) &amp; Chapelle Saint-Régis (PR 678) :</strong> deux boucles complémentaires reliant Boisset-Bas et Boisset-Haut aux gorges encaissées (PR 198) ou offrant une balade facile sur le plateau entre Ance et Loire (PR 678).</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--azur); border-radius: 6px; padding: 15px 18px; margin-bottom: 22px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--azur);">
-                                <i class="fa-solid fa-route"></i> Patrimoine, hameaux &amp; circuits PR
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>La balade de Boschetum (jeu de piste familial) :</strong> parcours ludique autour du bourg pour aider un lutin à retrouver son lieu de vie grâce à des énigmes. Livrets gratuits (4–6 ans et 7–9 ans) disponibles à la mairie de Boisset ou à l'Office de Tourisme.</li>
-                                <li><strong>Circuit de Saint-Roch (PR 442) :</strong> boucle de difficulté moyenne à travers les hameaux (La Rochette, Combreaux, Cerces…) à la découverte de la chapelle Saint-Roch, des fours à pain, lavoirs, croix-oratoire de Boisset-Haut et maison de Béate.</li>
-                                <li><strong>Les Gorges de l'Ance (PR 198) &amp; Chapelle Saint-Régis (PR 678) :</strong> deux boucles complémentaires reliant Boisset-Bas et Boisset-Haut aux gorges encaissées (PR 198) ou offrant une balade facile sur le plateau entre Ance et Loire (PR 678).</li>
-                            </ul>
-                        </div>
+                    <h3 class="sub-table-title">
+                        <i class="fa-solid fa-table-list" style="color: var(--azur); margin-right: 8px;"></i>Comparatif rapide des parcours
+                    </h3>
 
-                        <h3 style="margin: 0 0 12px; color: var(--dark); font-family: 'Segoe UI', Roboto, sans-serif !important; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
-                            <i class="fa-solid fa-table-list" style="color: var(--azur); margin-right: 6px;"></i> Comparatif rapide des parcours
-                        </h3>
+                    <div class="table-wrap">
+                        <table class="styled-table">
+                            <thead>
+                                <tr style="background: var(--azur);">
+                                    <th>Sentier / Site</th>
+                                    <th>Thème principal</th>
+                                    <th>Niveau / Public</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 700;">Sentier de l'Ermite</td>
+                                    <td>Gorges de l'Ance, retenue de Passouïra, ermitage</td>
+                                    <td>Moyen (randonnée)</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">La balade de Boschetum</td>
+                                    <td>Patrimoine du bourg et énigmes</td>
+                                    <td>Famille / Enfants (4–9 ans)</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">Arboretum Les Baies De Plafoury</td>
+                                    <td>Arbres, détente et jeux</td>
+                                    <td>Famille / Tous publics</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">PR 442 (Saint-Roch)</td>
+                                    <td>Hameaux, chapelle et petit patrimoine</td>
+                                    <td>Moyen (boucle)</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">PR 678 (Chapelle Saint-Régis)</td>
+                                    <td>Plateau et panoramas</td>
+                                    <td>Facile</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">PR 198 (Les gorges de l'Ance)</td>
+                                    <td>Hameaux de Boisset-Bas/Haut et gorges encaissées</td>
+                                    <td>Moyen (boucle)</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">Boucle du Saut du Bezan</td>
+                                    <td>Hameaux ruraux et cascade (13,1 km / 4 h)</td>
+                                    <td>Intermédiaire (442 m D+)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-                        <div style="overflow-x: auto; margin-bottom: 22px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 0.93rem; text-align: left;">
-                                <thead>
-                                    <tr style="background: var(--azur); color: white;">
-                                        <th style="padding: 12px 14px;">Sentier / Site</th>
-                                        <th style="padding: 12px 14px;">Thème principal</th>
-                                        <th style="padding: 12px 14px;">Niveau / Public</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Sentier de l'Ermite</td>
-                                        <td style="padding: 11px 14px;">Gorges de l'Ance, retenue de Passouïra, ermitage</td>
-                                        <td style="padding: 11px 14px;">Moyen (randonnée)</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">La balade de Boschetum</td>
-                                        <td style="padding: 11px 14px;">Patrimoine du bourg et énigmes</td>
-                                        <td style="padding: 11px 14px;">Famille / Enfants (4–9 ans)</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Arboretum Les Baies De Plafoury</td>
-                                        <td style="padding: 11px 14px;">Arbres, détente et jeux</td>
-                                        <td style="padding: 11px 14px;">Famille / Tous publics</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">PR 442 (Saint-Roch)</td>
-                                        <td style="padding: 11px 14px;">Hameaux, chapelle et petit patrimoine</td>
-                                        <td style="padding: 11px 14px;">Moyen (boucle)</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">PR 678 (Chapelle Saint-Régis)</td>
-                                        <td style="padding: 11px 14px;">Plateau et panoramas</td>
-                                        <td style="padding: 11px 14px;">Facile</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">PR 198 (Les gorges de l'Ance)</td>
-                                        <td style="padding: 11px 14px;">Hameaux de Boisset-Bas/Haut et gorges encaissées</td>
-                                        <td style="padding: 11px 14px;">Moyen (boucle)</td>
-                                    </tr>
-                                    <tr style="background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Boucle du Saut du Bezan</td>
-                                        <td style="padding: 11px 14px;">Hameaux ruraux et cascade (13,1 km / 4 h)</td>
-                                        <td style="padding: 11px 14px;">Intermédiaire (442 m D+)</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                            <a href="https://www.visorando.com/randonnee-boisset-haute-loire.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-person-hiking"></i> Tracés &amp; cartes sur Visorando <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://www.gorgesdelaloire.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                                <i class="fa-solid fa-map-signs"></i> Office de Tourisme Marches du Velay <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://www.myhauteloire.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--dark); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-compass"></i> Randonnées My Haute-Loire <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                        </div>
+                    <div class="btn-group">
+                        <a href="https://www.visorando.com/randonnee-boisset-haute-loire.html" target="_blank" rel="noopener noreferrer" class="btn-pill btn-sinople">
+                            <i class="fa-solid fa-person-hiking"></i> Tracés &amp; cartes sur Visorando <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://www.gorgesdelaloire.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-azur">
+                            <i class="fa-solid fa-map-signs"></i> Office de Tourisme Marches du Velay <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://www.myhauteloire.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">
+                            <i class="fa-solid fa-compass"></i> Randonnées My Haute-Loire <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -473,105 +812,103 @@
             <section id="album-photo" class="section-padding">
                 <h2 class="section-title">Album photo</h2>
                 <div class="territory-placeholder">
-                    <p style="text-align: center; color: #777; font-style: italic; margin: 0;">
+                    <p style="text-align: center; color: var(--text-muted); font-style: italic; margin: 0;">
                         [Section en attente : Galerie de clichés des paysages de Boisset, des événements communaux et des vues aériennes.]
                     </p>
                 </div>
             </section>
 
-           <section id="a-proximite" class="section-padding" style="border-bottom: none;">
-                <h2 class="section-title">A Proximité</h2>
+            <section id="a-proximite" class="section-padding" style="border-bottom: none; padding-bottom: 16px;">
+                <h2 class="section-title">À Proximité</h2>
                 <div class="territory-placeholder" style="border-left-color: var(--sinople);">
-                    <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                        <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                            Aux portes du Velay et du Forez, <strong>Boisset</strong> rayonne au cœur d'un territoire riche en escapades volcaniques, cités de caractère, tables de terroir et hébergements au vert à moins d'une heure de route.
+                    <p class="intro-text">
+                        Aux portes du Velay et du Forez, <strong>Boisset</strong> rayonne au cœur d'un territoire riche en escapades volcaniques, cités de caractère, tables de terroir et hébergements au vert à moins d'une heure de route.
+                    </p>
+
+                    <div class="info-box info-box-azur">
+                        <p class="info-box-title" style="color: var(--azur);">
+                            <i class="fa-solid fa-signs-post"></i> Communes voisines &amp; Petites Cités de Caractère
                         </p>
+                        <ul>
+                            <li><strong>Les voisines immédiates :</strong> <strong>Tiranges</strong> au sud, <strong>Valprivas</strong> à l'est, <strong>Saint-André-de-Chalencon</strong> au sud, <strong>Saint-Julien-d'Ance</strong> à l'ouest dans la vallée de l'Ance, et <strong>Saint-Pal-de-Chalencon</strong> au nord-ouest (<em>Petite Cité de Caractère</em> dotée de commerces de proximité).</li>
+                            <li><strong>Autres Petites Cités de Caractère :</strong> <strong>Saint-Bonnet-le-Château</strong> dans la Loire voisine et <strong>Saint-Paulien</strong> plus au sud.</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--azur); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--azur);">
-                                <i class="fa-solid fa-signs-post"></i> Communes voisines &amp; Petites Cités de Caractère
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Les voisines immédiates :</strong> <strong>Tiranges</strong> au sud, <strong>Valprivas</strong> à l'est, <strong>Saint-André-de-Chalencon</strong> au sud, <strong>Saint-Julien-d'Ance</strong> à l'ouest dans la vallée de l'Ance, et <strong>Saint-Pal-de-Chalencon</strong> au nord-ouest (<em>Petite Cité de Caractère</em> dotée de commerces de proximité).</li>
-                                <li><strong>Autres Petites Cités de Caractère :</strong> <strong>Saint-Bonnet-le-Château</strong> dans la Loire voisine et <strong>Saint-Paulien</strong> plus au sud.</li>
-                            </ul>
-                        </div>
+                    <div class="info-box info-box-sinople">
+                        <p class="info-box-title" style="color: var(--sinople);">
+                            <i class="fa-solid fa-compass"></i> Excursions, nature &amp; loisirs à moins d'une heure
+                        </p>
+                        <ul>
+                            <li><strong>Sites naturels &amp; randonnées voisines :</strong> la <strong>coulée de lave de Bourianne</strong> à Saint-Julien-d'Ance (site géologique avec table d'orientation panoramique), la boucle du <strong>Pont du Diable de Chalencon</strong> (18,8 km) ou les gorges de l'Andrable au départ de Saint-Pal-de-Chalencon (8,4 km).</li>
+                            <li><strong>Loisirs en famille :</strong> le train touristique historique <strong>Velay-Express</strong> au départ de Raucoules et le <strong>Parcours Aventure de l'Écureuil</strong> (accrobranche dès 3 ans) au Chambon-sur-Lignon.</li>
+                            <li><strong>Grands sites culturels :</strong> l'abbaye de <strong>La Chaise-Dieu</strong>, le château d'<strong>Allègre</strong>, le Plateau de la Madeleine à Retournac, les ruines d'Artias, le Château des Bruneaux à Firminy ainsi que <strong>Le Puy-en-Velay</strong> (et l'espace ludique <em>ILC La Cité</em>).</li>
+                        </ul>
+                    </div>
 
-                        <div style="background: #f8fafc; border-left: 4px solid var(--sinople); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: var(--sinople);">
-                                <i class="fa-solid fa-compass"></i> Excursions, nature &amp; loisirs à moins d'une heure
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>Sites naturels &amp; randonnées voisines :</strong> la <strong>coulée de lave de Bourianne</strong> à Saint-Julien-d'Ance (site géologique avec table d'orientation panoramique), la boucle du <strong>Pont du Diable de Chalencon</strong> (18,8 km) ou les gorges de l'Andrable au départ de Saint-Pal-de-Chalencon (8,4 km).</li>
-                                <li><strong>Loisirs en famille :</strong> le train touristique historique <strong>Velay-Express</strong> au départ de Raucoules et le <strong>Parcours Aventure de l'Écureuil</strong> (accrobranche dès 3 ans) au Chambon-sur-Lignon.</li>
-                                <li><strong>Grands sites culturels :</strong> l'abbaye de <strong>La Chaise-Dieu</strong>, le château d'<strong>Allègre</strong>, le Plateau de la Madeleine à Retournac, les ruines d'Artias, le Château des Bruneaux à Firminy ainsi que <strong>Le Puy-en-Velay</strong> (et l'espace ludique <em>ILC La Cité</em>).</li>
-                            </ul>
-                        </div>
+                    <div class="info-box info-box-amber">
+                        <p class="info-box-title" style="color: var(--accent-amber-dark);">
+                            <i class="fa-solid fa-utensils"></i> Bonnes tables à Boisset et aux alentours
+                        </p>
+                        <ul>
+                            <li><strong>L'Éveil des Délices (Boisset) :</strong> bistrot-brasserie situé route de Tiranges proposant une cuisine soignée au cœur du village.</li>
+                            <li><strong>Le Tire en Joie (Tiranges) :</strong> bar-restaurant traditionnel convivial au cœur du bourg proposant une cuisine maison à base de produits locaux, des soirées à thème régulières et des services de proximité (épicerie, tabac, dépôt de gaz, FDJ).</li>
+                            <li><strong>La Ferme de Mes Parents (Saint-Pal-de-Chalencon) :</strong> restauration de terroir au lieu-dit <em>Le Villard</em>, à quelques minutes.</li>
+                            <li><strong>Lou Pinatou (Solignac-sous-Roche) :</strong> table gastronomique dans le bourg voisin au sud-est.</li>
+                            <li><strong>L'Air du Temps (Beauzac) :</strong> établissement gastronomique installé à Confolent, en bord de Loire.</li>
+                        </ul>
+                    </div>
 
-                       <div style="background: #f8fafc; border-left: 4px solid #e67e22; border-radius: 6px; padding: 15px 18px; margin-bottom: 22px;">
-                            <p style="margin: 0 0 8px; font-weight: 700; color: #d35400;">
-                                <i class="fa-solid fa-utensils"></i> Bonnes tables à Boisset et aux alentours
-                            </p>
-                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                                <li><strong>L'Éveil des Délices (Boisset) :</strong> bistrot-brasserie situé route de Tiranges proposant une cuisine soignée au cœur du village.</li>
-                                <li><strong>Le Tire en Joie (Tiranges) :</strong> bar-restaurant traditionnel convivial au cœur du bourg proposant une cuisine maison à base de produits locaux, des soirées à thème régulières et des services de proximité (épicerie, tabac, dépôt de gaz, FDJ).</li>
-                                <li><strong>La Ferme de Mes Parents (Saint-Pal-de-Chalencon) :</strong> restauration de terroir au lieu-dit <em>Le Villard</em>, à quelques minutes.</li>
-                                <li><strong>Lou Pinatou (Solignac-sous-Roche) :</strong> table gastronomique dans le bourg voisin au sud-est.</li>
-                                <li><strong>L'Air du Temps (Beauzac) :</strong> établissement gastronomique installé à Confolent, en bord de Loire.</li>
-                            </ul>
-                        </div>
+                    <h3 class="sub-table-title">
+                        <i class="fa-solid fa-bed" style="color: var(--sinople); margin-right: 8px;"></i>Hébergements à Boisset et dans les environs
+                    </h3>
 
-                        <h3 style="margin: 0 0 12px; color: var(--dark); font-family: 'Segoe UI', Roboto, sans-serif !important; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
-                            <i class="fa-solid fa-bed" style="color: var(--sinople); margin-right: 6px;"></i> Hébergements à Boisset et dans les environs
-                        </h3>
+                    <div class="table-wrap">
+                        <table class="styled-table">
+                            <thead>
+                                <tr style="background: var(--sinople);">
+                                    <th>Établissement</th>
+                                    <th>Commune</th>
+                                    <th>Type d'hébergement</th>
+                                    <th>Points forts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 700;">Gîte du Ponteil</td>
+                                    <td>Boisset (43500)</td>
+                                    <td>Gîte en pierre du pays (100 m², jusqu'à 7 pers.)</td>
+                                    <td>Situé au hameau du Ponteil, labellisé Gîtes de France (réf. H43G006387).</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">L'Orée du Pichier</td>
+                                    <td>Boisset (43500)</td>
+                                    <td>Village de 10 chalets (jusqu'à 60 pers.)</td>
+                                    <td>Situé aux Pichiers en pleine nature, idéal familles ou groupes (ouvert de mars à novembre).</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">Les Petites Poussières</td>
+                                    <td>Bas-en-Basset (43210)</td>
+                                    <td>Gîte familial</td>
+                                    <td>Cadre paisible dans la vallée de l'Ance, accessible PMR et adapté aux enfants.</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 700;">Le CosyCamp</td>
+                                    <td>Chamalières-sur-Loire (43800)</td>
+                                    <td>Camping &amp; Glamping (cabanes, lodges)</td>
+                                    <td>Domaine piéton de 4,5 ha au bord de la Loire avec piscines, canoë et tyroliennes (avril à septembre).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-                      <div style="overflow-x: auto; margin-bottom: 22px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                            <table style="width: 100%; border-collapse: collapse; font-size: 0.93rem; text-align: left;">
-                                <thead>
-                                    <tr style="background: var(--sinople); color: white;">
-                                        <th style="padding: 12px 14px;">Établissement</th>
-                                        <th style="padding: 12px 14px;">Commune</th>
-                                        <th style="padding: 12px 14px;">Type d'hébergement</th>
-                                        <th style="padding: 12px 14px;">Points forts</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Gîte du Ponteil</td>
-                                        <td style="padding: 11px 14px;">Boisset (43500)</td>
-                                        <td style="padding: 11px 14px;">Gîte en pierre du pays (100 m², jusqu'à 7 pers.)</td>
-                                        <td style="padding: 11px 14px;">Situé au hameau du Ponteil, labellisé Gîtes de France (réf. H43G006387).</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">L'Orée du Pichier</td>
-                                        <td style="padding: 11px 14px;">Boisset (43500)</td>
-                                        <td style="padding: 11px 14px;">Village de 10 chalets (jusqu'à 60 pers.)</td>
-                                        <td style="padding: 11px 14px;">Situé aux Pichiers en pleine nature, idéal familles ou groupes (ouvert de mars à novembre).</td>
-                                    </tr>
-                                    <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Les Petites Poussières</td>
-                                        <td style="padding: 11px 14px;">Bas-en-Basset (43210)</td>
-                                        <td style="padding: 11px 14px;">Gîte familial</td>
-                                        <td style="padding: 11px 14px;">Cadre paisible dans la vallée de l'Ance, accessible PMR et adapté aux enfants.</td>
-                                    </tr>
-                                    <tr style="background: #f8fafc;">
-                                        <td style="padding: 11px 14px; font-weight: 700;">Le CosyCamp</td>
-                                        <td style="padding: 11px 14px;">Chamalières-sur-Loire (43800)</td>
-                                        <td style="padding: 11px 14px;">Camping &amp; Glamping (cabanes, lodges)</td>
-                                        <td style="padding: 11px 14px;">Domaine piéton de 4,5 ha au bord de la Loire avec piscines, canoë et tyroliennes (avril à septembre).</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                            <a href="https://www.gites-de-france-haute-loire.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                                <i class="fa-solid fa-house-chimney-window"></i> Locations Gîtes de France 43 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                            <a href="https://www.myhauteloire.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                                <i class="fa-solid fa-map-location-dot"></i> Découvrir My Haute-Loire <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                            </a>
-                        </div>
+                    <div class="btn-group">
+                        <a href="https://www.gites-de-france-haute-loire.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-sinople">
+                            <i class="fa-solid fa-house-chimney-window"></i> Locations Gîtes de France 43 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                        <a href="https://www.myhauteloire.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-azur">
+                            <i class="fa-solid fa-map-location-dot"></i> Découvrir My Haute-Loire <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -582,14 +919,14 @@
         <div style="height: 450px; background: transparent; width: 100%; position: relative; z-index: 1;"></div>
 
         <footer>
-            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.85rem; color:#888; line-height: 1.6;">
-                <h4 style="color: #ccc; font-size: 2rem; margin-bottom: 10px;">🔒 Vos données, en toute confiance</h4>
+            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.88rem; color:#9BA5B0; line-height: 1.65;">
+                <h4 style="color: #E2E8F0; font-size: 1.35rem; font-weight: 600; margin-bottom: 12px;">🔒 Vos données, en toute confiance</h4>
                 <p style="margin-bottom: 20px;">
                     Nous respectons votre vie privée avec la plus grande exigence. Les données éventuellement collectées sur ce site (via les formulaires de contact) le sont uniquement dans un cadre strictement nécessaire à son fonctionnement et à la gestion de vos demandes.<br>
                     Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données à tout moment en contactant la mairie.<br>
                     Aucune information personnelle n’est vendue, ni partagée à des tiers sans votre consentement.
                 </p>
-                <hr style="border: none; border-top: 1px solid #444; margin: 20px auto; width: 50%;">
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.12); margin: 22px auto; width: 50%;">
                 &copy; 2026 Commune de Boisset (43) - Tous droits réservés.<br>Développement par <strong>TaporDigital</strong>. Siret : 390 724 243 00022
             </div>
         </footer>
