@@ -7,168 +7,590 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0055A4">
+    <meta name="theme-color" content="#1E568A">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Polices harmonisées : Outfit (titres) & Inter (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --azur: #0055A4;      
-            --sinople: #228B22;   
-            --argent: #F8F8F8;    
-            --dark: #1a1a1a;
-            --header-h: 80px;
-            --menu-h: 50px;
-            --accent-red: #ff4757;
-            --font-titres: 'Amatic SC', cursive;
+            --azur: #1E568A;
+            --azur-light: #EBF2F8;
+            --sinople: #2E6F40;
+            --sinople-hover: #235732;
+            --argent: #FAF9F6;
+            --dark: #262A2E;
+            --text-muted: #525860;
+            --header-h: 76px;
+            --menu-h: 48px;
+            --accent-red: #C83E4D;
+            --accent-amber: #E5A93C;
+            --accent-sky: #6EC1D8;
+            --font-titres: 'Outfit', sans-serif;
+            --font-texte: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-       body { 
+        body { 
             margin: 0; 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            color: #333; 
+            font-family: var(--font-texte);
+            font-size: 16.5px;
+            color: var(--dark); 
             overflow-x: hidden; 
-            line-height: 1.6; 
+            line-height: 1.65; 
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* AJOUTE CE BLOC JUSTE ICI : */
-        h1, h2, h3, .section-title {
+        h1, h2, h3, h4, .section-title {
             font-family: var(--font-titres) !important;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
         }
         
-      #bg-parallax { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; z-index: -1; 
-            background-image: url('marche.png'); background-size: cover; background-position: center; 
-            background-repeat: no-repeat; background-color: #333; 
+        /* Fond Parallax (compatible iOS Safari) */
+        #bg-parallax { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100dvh; 
+            z-index: -1; 
+            background-image: url('marche.png'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-color: #262A2E; 
         }
         
+        /* BANDEAU SUPÉRIEUR */
         .top-header { 
-            background: rgba(26, 26, 26, 0.55) !important; backdrop-filter: blur(10px);
-            height: var(--header-h); display: flex; align-items: center; 
-            padding-left: 240px; padding-right: 30px;
-            position: fixed; top: 0; left: 0; right: 0; z-index: 2000; border-bottom: 1px solid rgba(255,255,255,0.1); 
+            background: rgba(24, 34, 46, 0.78) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: var(--header-h); 
+            display: flex; 
+            align-items: center; 
+            padding-left: 240px; 
+            padding-right: 30px;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 2000; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12); 
             transition: background 0.3s ease;
         }
 
         .welcome-title { 
-            color: #f8f8f8; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin: 0; 
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8); position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; 
+            color: var(--argent); 
+            font-size: 1.65rem; 
+            font-weight: 700; 
+            text-transform: none; 
+            letter-spacing: 0.4px; 
+            margin: 0; 
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); 
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            white-space: nowrap; 
         }
 
+        /* LIENS DU TOP HEADER */
         .top-right-link { margin-left: auto; }
-        .nav-link-top { color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; transition: 0.3s; text-shadow: -1px -1px 0 #1a1a1a, 1px -1px 0 #1a1a1a, -1px 1px 0 #1a1a1a, 1px 1px 0 #1a1a1a, 0px 2px 4px rgba(0, 0, 0, 0.8); }
-        .nav-link-idea { color: #ffbc00 !important; }
-        .nav-link-allo { color: #55b4d4 !important; }
-        .nav-link-idea:hover, .nav-link-allo:hover { filter: brightness(1.2); }
+        .nav-link-top { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            text-transform: none; 
+            font-size: 0.88rem; 
+            letter-spacing: 0.3px; 
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: 0.25s ease; 
+            text-shadow: none; 
+        }
+        .nav-link-idea { color: var(--accent-amber) !important; }
+        .nav-link-allo { color: var(--accent-sky) !important; }
+        .nav-link-idea:hover, .nav-link-allo:hover { 
+            background: rgba(255, 255, 255, 0.16);
+            filter: brightness(1.08); 
+        }
         
+        /* BARRE MENU PRINCIPAL */
         .sub-header { 
-            background: rgba(42, 42, 42, 0.55) !important; backdrop-filter: blur(10px);
-            height: var(--menu-h); display: flex; justify-content: center; align-items: center; 
-            position: fixed; top: var(--header-h); left: 0; right: 0; 
-            z-index: 1900; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-bottom: 3px solid var(--azur); 
+            background: rgba(32, 45, 60, 0.75) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            height: var(--menu-h); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: fixed; 
+            top: var(--header-h); 
+            left: 0; 
+            right: 0; 
+            z-index: 1900; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15); 
         }
 
-       .nav-menu { 
-    display: flex; 
-    align-items: center; 
-    gap: 25px; 
-    justify-content: center; 
-    width: 100%; 
-    padding-left: 0; 
-    padding-right: 0; 
-    box-sizing: border-box; 
-}
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 18px; 
+            justify-content: center; 
+            width: 100%; 
+            padding-left: 0; 
+            padding-right: 0; 
+            box-sizing: border-box; 
+        }
 
         .nav-link { 
-            color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 15px; padding: 5px 8px; transition: 0.3s; text-shadow: 0 2px 4px rgba(0,0,0,0.8); display: inline-flex; align-items: center; 
+            color: rgba(255, 255, 255, 0.92); 
+            text-decoration: none; 
+            font-weight: 600; 
+            text-transform: none; 
+            font-size: 0.92rem; 
+            letter-spacing: 0.2px;
+            padding: 6px 14px; 
+            border-radius: 6px;
+            transition: 0.25s ease; 
+            text-shadow: none; 
+            display: inline-flex; 
+            align-items: center; 
         }
 
-        .nav-link:hover, .nav-link.active { color: var(--sinople); border-bottom: 3px solid var(--sinople); }
+        .nav-link:hover, .nav-link.active { 
+            color: #ffffff; 
+            background: rgba(255, 255, 255, 0.14);
+        }
         .mobile-only-link { display: none !important; }
 
+        /* GRAND BLASON */
         .logo-box { 
-            position: fixed; top: 5px; left: 20px; z-index: 3000; width: 180px; 
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); transition: 0.3s;
+            position: fixed; 
+            top: 5px; 
+            left: 20px; 
+            z-index: 3000; 
+            width: 175px; 
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)); 
+            transition: 0.3s;
         }
 
         .logo-box img { width: 100%; height: auto; }
 
+        /* ICÔNE HAMBURGER */
         .burger-icon {
-            display: none; flex-direction: column; justify-content: space-between; width: 35px; height: 25px; cursor: pointer; position: absolute; right: 25px; top: 27px; z-index: 3100;
+            display: none; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            width: 32px; 
+            height: 22px; 
+            cursor: pointer; 
+            position: absolute; 
+            right: 25px; 
+            top: 27px; 
+            z-index: 3100;
         }
 
-        .burger-icon span { display: block; height: 4px; width: 100%; background-color: white; border-radius: 4px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-        .burger-icon.active span:nth-child(1) { transform: translateY(10.5px) rotate(45deg); }
+        .burger-icon span { display: block; height: 3px; width: 100%; background-color: white; border-radius: 4px; transition: 0.3s; }
+        .burger-icon.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
         .burger-icon.active span:nth-child(2) { opacity: 0; }
-        .burger-icon.active span:nth-child(3) { transform: translateY(-10.5px) rotate(-45deg); }
+        .burger-icon.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
 
+        /* CONTENEUR PRINCIPAL */
         .main-content { margin-top: 175px; position: relative; z-index: 10; }
         .hero-spacer { height: 40px; display: flex; align-items: flex-end; justify-content: center; }
 
+        /* SYSTÈME DE CARTES DE NAVIGATION INTERNE (Sommaire) */
         .quick-links { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; max-width: 1100px; margin: -50px auto 450px; padding: 0 20px; position: relative; z-index: 60; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 16px; 
+            max-width: 1080px; 
+            margin: -50px auto 450px; 
+            padding: 0 20px; 
+            position: relative; 
+            z-index: 60; 
+        }
+
+        @media (max-width: 768px) {
+            .main-content { margin-top: 10px; }
+            .quick-links { margin-bottom: 300px; }
         }
 
         .link-card { 
-            background: white; padding: 20px 10px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-decoration: none; color: var(--dark); font-weight: 800; text-transform: uppercase; font-size: 0.8rem; text-align: center; border-bottom: 4px solid var(--azur); display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s; 
+            background: rgba(255, 255, 255, 0.92); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px 14px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-bottom: 4px solid var(--azur); 
+            box-shadow: 0 10px 25px rgba(24, 34, 46, 0.12); 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.92rem; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 10px; 
+            transition: 0.25s ease; 
         }
 
-        .link-card:hover { transform: translateY(-5px); border-color: var(--sinople); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
-        .link-card i { font-size: 1.6rem; color: var(--azur); }
+        .link-card:hover { 
+            transform: translateY(-4px); 
+            border-bottom-color: var(--sinople); 
+            box-shadow: 0 14px 30px rgba(24, 34, 46, 0.16); 
+        }
+        .link-card i { font-size: 1.5rem; color: var(--azur); transition: color 0.25s ease; }
         .link-card:hover i { color: var(--sinople); }
 
-       .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; background: rgba(248, 248, 248, 0.50); backdrop-filter: blur(10px); border-radius: 20px; box-sizing: border-box; }
-        .section-padding { padding: 60px 0 40px; border-bottom: 1px solid #eee; scroll-margin-top: 150px; }
-        .section-title { font-size: 4rem; color: var(--dark); margin-bottom: 20px; text-transform: uppercase; font-weight: 900; text-align: center; }
-        .local-life-placeholder { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-left: 5px solid #ccc; text-align: left; margin-top: 15px; }
+        /* CONTENEUR DU CONTENU */
+        .container { 
+            max-width: 1080px; 
+            margin: 0 auto; 
+            padding: 48px 32px; 
+            background: rgba(250, 249, 246, 0.88); 
+            backdrop-filter: blur(14px); 
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(24, 34, 46, 0.14);
+            box-sizing: border-box; 
+        }
+
+        .section-padding { 
+            padding: 52px 0 44px; 
+            border-bottom: 1px solid rgba(38, 42, 46, 0.08); 
+            scroll-margin-top: 150px; 
+        }
+
+        .section-title { 
+            font-size: clamp(1.85rem, 3vw, 2.3rem); 
+            color: var(--dark); 
+            margin-top: 0;
+            margin-bottom: 24px; 
+            text-transform: none; 
+            font-weight: 700; 
+            text-align: center; 
+        }
+
+        .local-life-placeholder { 
+            background: rgba(255, 255, 255, 0.94); 
+            padding: 32px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(38, 42, 46, 0.06);
+            border-left: 4px solid var(--azur); 
+            box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06); 
+            text-align: left; 
+            margin-top: 16px; 
+        }
 
         /* --- RECHERCHE ANNUAIRE --- */
-        .search-container { max-width: 600px; margin: 0 auto 40px; text-align: center; }
-        .search-input { width: 100%; padding: 15px 20px; font-size: 1.1rem; border: 2px solid var(--azur); border-radius: 30px; box-sizing: border-box; outline: none; transition: box-shadow 0.3s; }
-        .search-input:focus { box-shadow: 0 4px 15px rgba(0, 85, 164, 0.2); }
+        .search-container { 
+            max-width: 620px; 
+            margin: 36px auto 12px; 
+            text-align: center; 
+        }
+
+        .search-input { 
+            width: 100%; 
+            padding: 15px 22px; 
+            font-family: var(--font-texte);
+            font-size: 1rem; 
+            color: var(--dark);
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid rgba(30, 86, 138, 0.35); 
+            border-radius: 30px; 
+            box-sizing: border-box; 
+            outline: none; 
+            transition: border-color 0.25s ease, box-shadow 0.25s ease; 
+        }
+
+        .search-input:focus { 
+            border-color: var(--azur);
+            box-shadow: 0 6px 20px rgba(30, 86, 138, 0.16); 
+        }
+
         .hidden-card { display: none !important; }
 
         /* --- STYLES DES CARTES ANNUAIRE ET ASSOS --- */
-        .directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; text-align: left; margin-top: 30px; }
-        .directory-card { background: white; padding: 25px; border-radius: 12px; border-top: 5px solid var(--sinople); box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: 0.3s; position: relative; }
-        .directory-card:hover { transform: translateY(-5px); }
-        .cat-tag { font-size: 0.65rem; background: #f0f0f0; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; font-weight: 800; color: #666; margin-bottom: 15px; display: inline-block; letter-spacing: 0.5px; }
-        .directory-card h4 { margin: 10px 0; font-size: 1.1rem; font-weight: 900; color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
-        .directory-card p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+        .directory-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 22px; 
+            text-align: left; 
+            margin-top: 28px; 
+        }
+
+        .directory-card, .asso-card { 
+            background: rgba(255, 255, 255, 0.94); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(38, 42, 46, 0.06);
+            box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06); 
+            transition: transform 0.25s ease, box-shadow 0.25s ease; 
+            position: relative; 
+        }
+
+        .directory-card { border-top: 4px solid var(--sinople); }
+        .asso-card { border-top: 4px solid var(--azur); }
+        .directory-card:hover, .asso-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 28px rgba(24, 34, 46, 0.1);
+        }
+
+        .cat-tag { 
+            font-size: 0.72rem; 
+            background: rgba(46, 111, 64, 0.1); 
+            padding: 4px 11px; 
+            border-radius: 20px; 
+            text-transform: uppercase; 
+            font-weight: 700; 
+            color: var(--sinople); 
+            margin-bottom: 12px; 
+            display: inline-block; 
+            letter-spacing: 0.4px; 
+        }
+
+        .asso-tag { 
+            font-size: 0.72rem; 
+            background: var(--azur-light); 
+            padding: 4px 11px; 
+            border-radius: 20px; 
+            text-transform: uppercase; 
+            font-weight: 700; 
+            color: var(--azur); 
+            margin-bottom: 12px; 
+            display: inline-block; 
+            letter-spacing: 0.4px; 
+        }
+
+        .directory-card h4, .asso-card h4 { 
+            margin: 6px 0 10px; 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            color: var(--dark); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+
+        .directory-card p, .asso-card p { 
+            font-size: 0.94rem; 
+            color: var(--text-muted); 
+            margin: 0 0 14px; 
+            line-height: 1.6;
+        }
         
-        .asso-card { background: white; padding: 25px; border-radius: 12px; border-top: 5px solid var(--azur); box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: 0.3s; position: relative; }
-        .asso-card:hover { transform: translateY(-5px); }
-        .asso-tag { font-size: 0.65rem; background: #e8f0fe; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; font-weight: 800; color: var(--azur); margin-bottom: 15px; display: inline-block; letter-spacing: 0.5px; }
-        .asso-card h4 { margin: 10px 0; font-size: 1.1rem; font-weight: 900; color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; }
-        .asso-card p { font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+        .phone-link { 
+            color: var(--azur); 
+            text-decoration: none; 
+            font-weight: 700; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-size: 0.95rem; 
+        }
+        .phone-link:hover { text-decoration: underline; }
+
+        /* --- TOURISME --- */
+        .tourisme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .tourisme-card {
+            background: rgba(255, 255, 255, 0.94);
+            padding: 30px 26px;
+            border-radius: 16px;
+            border: 1px solid rgba(38, 42, 46, 0.06);
+            border-top: 4px solid var(--azur);
+            box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06);
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--dark);
+        }
+
+        .tourisme-card:hover { 
+            transform: translateY(-4px); 
+            border-top-color: var(--sinople); 
+            box-shadow: 0 14px 30px rgba(24, 34, 46, 0.1);
+        }
+
+        .tourisme-card h4 { 
+            margin: 12px 0 10px; 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            color: var(--dark); 
+        }
+
+        .tourisme-card p { 
+            font-size: 0.95rem; 
+            color: var(--text-muted); 
+            margin: 0;
+        }
+
+        .tourisme-icon { 
+            font-size: 2.3rem; 
+            color: var(--azur); 
+            margin-bottom: 8px; 
+            transition: color 0.25s ease;
+        }
+
+        .tourisme-card:hover .tourisme-icon {
+            color: var(--sinople);
+        }
+
+        /* --- PASTILLE & TEXTE D'ÉVÉNEMENT (SUPABASE) --- */
+        @keyframes pulse-orange {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(229, 169, 60, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 169, 60, 0); }
+        }
         
-        .phone-link { color: var(--azur); text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .badge-pulsing {
+            background-color: #E0912B; 
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 12px;
+            animation: pulse-orange 2s infinite;
+            display: inline-block;
+            border: 2px solid #D0801E;
+        }
+
+        .event-text-top {
+            float: right;
+            width: 55%;
+            text-align: right;
+            line-height: 1.3;
+            overflow-wrap: break-word; 
+            word-break: break-word; 
+            white-space: normal;
+            margin-top: -25px;
+            margin-left: 10px;
+        }
+
+        .event-main-text {
+            color: var(--accent-red) !important; 
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .event-details-text {
+            color: #6C4B8B;
+            font-size: 0.76rem;
+            font-weight: 600;
+            display: block;
+            margin-top: 3px;
+        }
 
         /* --- BOUTON RETOUR EN HAUT --- */
         #back-to-top { 
-            position: fixed; bottom: 25px; right: 25px; background: var(--sinople); color: white; padding: 12px 20px; border-radius: 30px; display: none; align-items: center; gap: 8px; cursor: pointer; z-index: 5000; border: 2px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; transition: transform 0.2s, background 0.2s;
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            background: var(--sinople); 
+            color: white; 
+            padding: 12px 20px; 
+            border-radius: 30px; 
+            display: none; 
+            align-items: center; 
+            gap: 8px; 
+            cursor: pointer; 
+            z-index: 5000; 
+            border: 2px solid rgba(255, 255, 255, 0.85); 
+            box-shadow: 0 6px 18px rgba(24, 34, 46, 0.22); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            letter-spacing: 0.3px; 
+            transition: transform 0.2s, background 0.2s;
         }
-        #back-to-top:hover { transform: translateY(-3px); background: #1a6e1a; }
+        #back-to-top:hover { transform: translateY(-3px); background: var(--sinople-hover); }
 
-        footer { background: var(--dark); color: #ccc; padding: 40px 0 30px; border-top: 8px solid var(--azur); text-align: center; position: relative; z-index: 10;}
+        footer { 
+            background: #1C242E; 
+            color: #B8C0C8; 
+            padding: 50px 0 30px; 
+            border-top: 5px solid var(--azur); 
+            text-align: center; 
+            position: relative; 
+            z-index: 10;
+        }
 
         /* RESPONSIVE MOBILE */
         @media (max-width: 1150px) {
             .burger-icon { display: flex !important; }
             .top-left-link, .top-right-link { display: none !important; }
             .mobile-only-link { display: flex !important; margin-top: 15px; }
-            .sub-header { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; pointer-events: none; }
+            .sub-header { 
+                background: transparent !important; 
+                border: none !important; 
+                box-shadow: none !important; 
+                backdrop-filter: none !important; 
+                -webkit-backdrop-filter: none !important;
+                pointer-events: none; 
+            }
             
-            .nav-menu { pointer-events: auto !important; flex-direction: column !important; position: fixed !important; top: 0 !important; right: -300px; width: 250px !important; height: 100vh !important; background: rgba(26, 26, 26, 0.95) !important; backdrop-filter: blur(15px) !important; padding-top: 100px !important; padding-left: 0 !important; padding-right: 0 !important; transition: 0.3s !important; border-left: 3px solid var(--azur) !important; align-items: flex-start !important; z-index: 2500; }
+            .nav-menu { 
+                pointer-events: auto !important; 
+                flex-direction: column !important; 
+                position: fixed !important; 
+                top: 0 !important; 
+                right: -300px; 
+                width: 260px !important; 
+                height: 100vh !important; 
+                background: rgba(24, 34, 46, 0.96) !important; 
+                backdrop-filter: blur(15px) !important; 
+                -webkit-backdrop-filter: blur(15px) !important;
+                padding-top: 100px !important; 
+                padding-left: 0 !important; 
+                padding-right: 0 !important; 
+                transition: 0.3s !important; 
+                border-left: 3px solid var(--azur) !important; 
+                align-items: flex-start !important; 
+                gap: 0 !important;
+                z-index: 2500; 
+                overflow-y: auto;
+            }
             .nav-menu.active { right: 0 !important; }
-            .nav-link { font-size: 1.1rem !important; padding: 20px 30px !important; width: 100% !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; box-sizing: border-box !important; }
+            .nav-link { 
+                font-size: 1.05rem !important; 
+                padding: 15px 30px !important; 
+                width: 100% !important; 
+                border-bottom: 1px solid rgba(255,255,255,0.08) !important; 
+                border-radius: 0 !important;
+                box-sizing: border-box !important; 
+            }
             
-            .logo-box { width: 100px !important; top: 10px !important; left: 10px !important; }
-            .welcome-title { position: static !important; transform: none !important; font-size: 1.3rem !important; margin-left: 110px !important; text-align: left; white-space: normal; }
+            .logo-box { width: 96px !important; top: 10px !important; left: 10px !important; }
+            .welcome-title { position: static !important; transform: none !important; font-size: 1.25rem !important; margin-left: 112px !important; text-align: left; white-space: normal; }
             .top-header { justify-content: flex-start; padding-left: 0; padding-right: 0; }
             .hero-spacer { height: 120px !important; }
             .quick-links { margin-top: 20px !important; }
+            .container { padding: 32px 18px; border-radius: 18px; }
+            .local-life-placeholder { padding: 24px 18px; }
         }
     </style>
 </head>
@@ -184,31 +606,33 @@
         </div>
         
         <div class="top-left-link">
-            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
+            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
         </div>
         
         <h1 class="welcome-title">Bienvenue à Boisset</h1>
         
         <div class="top-right-link">
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </header>
 
     <nav class="sub-header">
         <div class="nav-menu" id="mobileMenu">
-           <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
-<a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
-<a href="services.html" class="nav-link" onclick="toggleMenu()">Services</a>
-<a href="activites.html" class="nav-link" onclick="toggleMenu()">Activités</a>
-<a href="vie-locale.html" class="nav-link active" onclick="toggleMenu()">Vie locale</a>
+            <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
+            <a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
+            <a href="services.html" class="nav-link" onclick="toggleMenu()">Services</a>
+            <a href="activites.html" class="nav-link" onclick="toggleMenu()">Activités</a>
+            <a href="vie-locale.html" class="nav-link active" onclick="toggleMenu()">Vie locale</a>
             
-            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </nav>
 
     <div class="logo-box">
-        <img src="blason.png" alt="Blason de Boisset">
+        <a href="index.html">
+            <img src="blason.png" alt="Blason de Boisset">
+        </a>
     </div>
 
     <button id="back-to-top" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i> Retour en haut</button>
@@ -227,13 +651,11 @@
         </section>
 
         <main class="container">
-
-          
             
-            <section id="album-photo" class="section-padding" style="padding-top:0;">
+            <section id="album-photo" class="section-padding" style="padding-top: 16px;">
                 <h2 class="section-title">Album photo</h2>
                 <div class="local-life-placeholder" style="border-left-color: var(--sinople);">
-                    <p style="text-align: center; color: #777; font-style: italic; margin: 0;">
+                    <p style="text-align: center; color: var(--text-muted); font-style: italic; margin: 0;">
                         [Section en attente : Galerie d'images des festivités locales, de la vie associative et des moments partagés au village.]
                     </p>
                 </div>
@@ -242,14 +664,15 @@
             <section id="animations" class="section-padding">
                 <h2 class="section-title">Animations</h2>
                 <div class="local-life-placeholder">
-                    <p style="text-align: center; color: #777; font-style: italic; margin: 0;">
+                    <p style="text-align: center; color: var(--text-muted); font-style: italic; margin: 0;">
                         [Section en attente : Agenda des fêtes villageoises, événements culturels, feux d'artifice et manifestations.]
                     </p>
                 </div>
             </section>
-                        <div class="search-container" style="margin-top: 20px; margin-bottom: 10px;">
+
+            <div class="search-container">
                 <input type="text" id="searchInput" class="search-input" placeholder="🔍 Tapez votre recherche ici...">
-                <p style="color: var(--sinople); font-size: 0.95rem; font-weight: bold; margin-top: 12px; font-style: italic;">
+                <p style="color: var(--sinople); font-size: 0.94rem; font-weight: 600; margin-top: 12px; font-style: italic;">
                     💡 Écrivez un mot (ex: pain, bois, coiffure...) : l'annuaire ci-dessous se mettra à jour automatiquement pour ne garder que les bonnes fiches !
                 </p>
             </div>
@@ -311,7 +734,7 @@
                     <div class="asso-card" id="prof-l-envol-des-jeunes">
                         <span class="asso-tag">Jeunesse</span>
                         <h4>L'Envol des Jeunes</h4>
-                        <p>Co-présidents : Leo Petrucci & Raphaël Baudoin.</p>
+                        <p>Co-présidents : Leo Petrucci &amp; Raphaël Baudoin.</p>
                     </div>
                     <div class="asso-card" id="prof-donneurs-de-sang">
                         <span class="asso-tag">Solidarité</span>
@@ -351,13 +774,13 @@
                     <div class="asso-card" id="prof-ong-landestini">
                         <span class="asso-tag">Environnement</span>
                         <h4>ONG LanDestini</h4>
-                        <p>Présidence : Fanny Agostini & Henri Landes.</p>
+                        <p>Présidence : Fanny Agostini &amp; Henri Landes.</p>
                     </div>
                 </div>
             </section>
 
             <section id="commerces" class="section-padding">
-                <h2 class="section-title">Commerces & Alimentation (6)</h2>
+                <h2 class="section-title">Commerces &amp; Alimentation (6)</h2>
                 <div class="directory-grid">
                     <div class="directory-card" id="prof-l-eveil-des-delices">
                         <span class="cat-tag">Alimentation</span>
@@ -399,7 +822,7 @@
             </section>
 
             <section id="entreprises" class="section-padding">
-                <h2 class="section-title">Entreprises, Artisans, Bien-être (14)</h2>
+                <h2 class="section-title">Entreprises, Artisans, Bien-être (16)</h2>
                 <div class="directory-grid">
                     <div class="directory-card" id="prof-fabrice-beyssac">
                         <span class="cat-tag">Bâtiment / Artisanat</span>
@@ -493,73 +916,50 @@
                     </div>
                     <div class="directory-card" id="prof-entre-ciel---terre">
                         <span class="cat-tag">Bien-être / Beauté</span>
-                        <h4>Entre Ciel & Terre</h4>
+                        <h4>Entre Ciel &amp; Terre</h4>
                         <p>Réflexologie Plantaire, Aroma Zen Massage, Tarot Psychologique et Astrologie Humaniste par Sandra Saifi.</p>
                         <a href="tel:0617405338" class="phone-link">📞 06 17 40 53 38</a>
                     </div>
                 </div>
             </section>
 
-            <section id="tourisme" class="section-padding" style="border-bottom: none;">
-    <h2 class="section-title">Tourisme</h2>
-    <style>
-    .tourisme-grid {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-        gap: 20px !important;
-        margin-top: 20px !important;
-    }
-    .tourisme-card {
-        background: white !important;
-        padding: 25px !important;
-        border-radius: 12px !important;
-        border-top: 5px solid #0055A4 !important;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
-        text-align: center !important;
-        transition: 0.3s !important;
-        text-decoration: none !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
-        color: #333 !important;
-    }
-    .tourisme-card:hover { transform: translateY(-5px); border-color: #228B22 !important; }
-    .tourisme-card h4 { margin: 15px 0 !important; font-size: 1.2rem !important; font-weight: 900 !important; color: #1a1a1a !important; }
-    .tourisme-card p { font-size: 0.9rem !important; color: #555 !important; }
-    .tourisme-icon { font-size: 2.5rem !important; color: #0055A4 !important; margin-bottom: 10px !important; }
-</style>
-    <div class="tourisme-grid">
-        <a href="https://www.marchesduvelayrochebaron.fr/a-votre-service/decouvrir/" class="tourisme-card" target="_blank">
-            <i class="fa-solid fa-map-location-dot tourisme-icon"></i>
-            <h4>Marches du Velay Rochebaron</h4>
-            <p>Découvrez notre territoire, son patrimoine, ses chemins de randonnée et toutes les richesses de notre intercommunalité.</p>
-        </a>
-        
-        <a href="https://www.gorgesdelaloire.fr/" class="tourisme-card" target="_blank">
-            <i class="fa-solid fa-water tourisme-icon"></i>
-            <h4>Gorges de la Loire</h4>
-            <p>Explorez les paysages grandioses des Gorges de la Loire, un site naturel exceptionnel pour vos sorties et activités.</p>
-        </a>
-    </div>
-</section>
+            <section id="tourisme" class="section-padding" style="border-bottom: none; padding-bottom: 16px;">
+                <h2 class="section-title">Tourisme</h2>
+                <div class="tourisme-grid">
+                    <a href="https://www.marchesduvelayrochebaron.fr/a-votre-service/decouvrir/" class="tourisme-card" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-map-location-dot tourisme-icon"></i>
+                        <h4>Marches du Velay Rochebaron</h4>
+                        <p>Découvrez notre territoire, son patrimoine, ses chemins de randonnée et toutes les richesses de notre intercommunalité.</p>
+                    </a>
+                    
+                    <a href="https://www.gorgesdelaloire.fr/" class="tourisme-card" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-water tourisme-icon"></i>
+                        <h4>Gorges de la Loire</h4>
+                        <p>Explorez les paysages grandioses des Gorges de la Loire, un site naturel exceptionnel pour vos sorties et activités.</p>
+                    </a>
+                </div>
+            </section>
 
         </main>
         
-       <div style="height: 450px; background: transparent; width: 100%; position: relative; z-index: 1;"></div>
+        <!-- BLOC TRANSPARENT DE 450px POUR VOIR L'IMAGE DE FOND EN BAS DE PAGE -->
+        <div style="height: 450px; background: transparent; width: 100%; position: relative; z-index: 1;"></div>
 
         <footer>
-            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.85rem; color:#888; line-height: 1.6;">
-                <h4 style="color: #ccc; font-size: 2rem; margin-bottom: 10px;">🔒 Vos données, en toute confiance</h4>
+            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.88rem; color:#9BA5B0; line-height: 1.65;">
+                <h4 style="color: #E2E8F0; font-size: 1.35rem; font-weight: 600; margin-bottom: 12px;">🔒 Vos données, en toute confiance</h4>
                 <p style="margin-bottom: 20px;">
                     Nous respectons votre vie privée avec la plus grande exigence. Les données éventuellement collectées sur ce site (via les formulaires de contact) le sont uniquement dans un cadre strictement nécessaire à son fonctionnement et à la gestion de vos demandes.<br>
                     Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données à tout moment en contactant la mairie.<br>
                     Aucune information personnelle n’est vendue, ni partagée à des tiers sans votre consentement.
                 </p>
-                <hr style="border: none; border-top: 1px solid #444; margin: 20px auto; width: 50%;">
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.12); margin: 22px auto; width: 50%;">
                 &copy; 2026 Commune de Boisset (43) - Tous droits réservés.<br>Développement par <strong>TaporDigital</strong>. Siret : 390 724 243 00022
             </div>
         </footer>
-    </div> <script>
+    </div>
+
+    <script>
         function toggleMenu() {
             const menu = document.getElementById('mobileMenu');
             const burger = document.querySelector('.burger-icon');
@@ -598,126 +998,71 @@
         });
     </script>
 
-    <style>
-        @keyframes pulse-orange {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(243, 156, 18, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
-        }
-        
-        .badge-pulsing {
-            background-color: #f39c12; 
-            color: white;
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.75rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-left: 15px;
-            animation: pulse-orange 2s infinite;
-            display: inline-block;
-            border: 2px solid #e67e22;
-        }
-
-        .event-text-top {
-            float: right;
-            width: 55%;
-            text-align: right;
-            line-height: 1.3;
-            overflow-wrap: break-word; 
-            word-break: break-word; 
-            white-space: normal;
-            margin-top: -25px; /* C'est cette ligne qui fait remonter le bloc ! */
-            margin-left: 10px;
-        }
-
-        .event-main-text {
-            color: #ff4757 !important; 
-            font-weight: 800;
-            font-size: 0.85rem;
-            display: block;
-        }
-
-        .event-details-text {
-            color: #8e44ad;
-            font-size: 0.75rem;
-            font-weight: 600;
-            display: block;
-            margin-top: 3px;
-        }
-    </style>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const sbUrl = 'https://zlwxzhqqrjddxnzdwoay.supabase.co';
         const sbKey = 'sb_publishable_gkrziK1nENbbMMIga86Hlw_zhSKWyPj';
         const supabaseClient = supabase.createClient(sbUrl, sbKey);
 
-       async function injectEventsIntoCards() {
-            const { data, error } = await supabaseClient
-                .from('local_directory')
-                .select('card_id, event_text, event_expiry, event_time, event_location');
+        async function injectEventsIntoCards() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('local_directory')
+                    .select('card_id, event_text, event_expiry, event_time, event_location');
 
-            if (error) return;
+                if (error || !data) return;
 
-            const today = new Date().toISOString().split('T')[0];
+                const today = new Date().toISOString().split('T')[0];
 
-            data.forEach(fiche => {
-                const card = document.getElementById(fiche.card_id);
-                if (!card) return;
+                data.forEach(fiche => {
+                    const card = document.getElementById(fiche.card_id);
+                    if (!card) return;
 
-                // 1. Nettoyage : on supprime les anciens éléments pour repartir sur une base propre
-                const oldText = card.querySelector('.event-text-top');
-                const oldBadge = card.querySelector('.badge-pulsing');
-                if (oldText) oldText.remove();
-                if (oldBadge) oldBadge.remove();
+                    // 1. Nettoyage : on supprime les anciens éléments pour repartir sur une base propre
+                    const oldText = card.querySelector('.event-text-top');
+                    const oldBadge = card.querySelector('.badge-pulsing');
+                    if (oldText) oldText.remove();
+                    if (oldBadge) oldBadge.remove();
 
-                // 2. Si l'événement est périmé ou vide, on ne fait rien de plus
-                if (!fiche.event_text || (fiche.event_expiry && fiche.event_expiry < today)) {
-                    return;
-                }
-
-                // 3. Sinon, on réinjecte tout proprement
-                const title = card.querySelector('h4');
-                if (title) {
-                    let detailsHtml = '';
-                    if (fiche.event_expiry) {
-                        const dateParts = fiche.event_expiry.split('T')[0].split('-');
-                        detailsHtml += `📅 ${dateParts[2]}/${dateParts[1]}/${dateParts[0]} <br>`;
+                    // 2. Si l'événement est périmé ou vide, on ne fait rien de plus
+                    if (!fiche.event_text || (fiche.event_expiry && fiche.event_expiry < today)) {
+                        return;
                     }
-                    if (fiche.event_time) detailsHtml += `🕒 ${fiche.event_time} <br>`;
-                    if (fiche.event_location) detailsHtml += `📍 ${fiche.event_location}`;
-                    
-                    const eventTextHtml = `
-                        <div class="event-text-top">
-                            <span class="event-main-text" style="color: #ff4757 !important;">${fiche.event_text}</span>
-                            ${detailsHtml ? `<span class="event-details-text">${detailsHtml}</span>` : ''}
-                        </div>
-                    `;
-                    title.insertAdjacentHTML('beforebegin', eventTextHtml);
-                }
 
-                const phoneLink = card.querySelector('.phone-link');
-                const badgeHtml = `<span class="badge-pulsing">Événement</span>`;
-                if (phoneLink) {
-                    phoneLink.insertAdjacentHTML('afterend', badgeHtml);
-                } else {
-                    card.insertAdjacentHTML('beforeend', `<div style="text-align: right; margin-top: 10px;">${badgeHtml}</div>`);
-                }
-            });
-        }
-                // --- B. Injection de la pilule ORANGE ---
-                const phoneLink = card.querySelector('.phone-link');
-                const badgeHtml = `<span class="badge-pulsing">Événement</span>`;
+                    // 3. Sinon, on réinjecte tout proprement
+                    const title = card.querySelector('h4');
+                    if (title) {
+                        let detailsHtml = '';
+                        if (fiche.event_expiry) {
+                            const dateParts = fiche.event_expiry.split('T')[0].split('-');
+                            detailsHtml += `📅 ${dateParts[2]}/${dateParts[1]}/${dateParts[0]} <br>`;
+                        }
+                        if (fiche.event_time) detailsHtml += `🕒 ${fiche.event_time} <br>`;
+                        if (fiche.event_location) detailsHtml += `📍 ${fiche.event_location}`;
+                        
+                        const eventTextHtml = `
+                            <div class="event-text-top">
+                                <span class="event-main-text">${fiche.event_text}</span>
+                                ${detailsHtml ? `<span class="event-details-text">${detailsHtml}</span>` : ''}
+                            </div>
+                        `;
+                        title.insertAdjacentHTML('beforebegin', eventTextHtml);
+                    }
+
+                    // Injection de la pilule ORANGE
+                    const phoneLink = card.querySelector('.phone-link');
+                    const badgeHtml = `<span class="badge-pulsing">Événement</span>`;
                     
                     if (phoneLink) {
-                        phoneLink.style.display = 'inline-flex'; 
+                        phoneLink.style.display = 'inline-flex';
                         phoneLink.insertAdjacentHTML('afterend', badgeHtml);
                     } else {
                         card.insertAdjacentHTML('beforeend', `<div style="text-align: right; margin-top: 10px;">${badgeHtml}</div>`);
                     }
-                }
-            });
+                });
+            } catch (err) {
+                console.error("Erreur lors de l'injection des événements :", err);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', injectEventsIntoCards);
