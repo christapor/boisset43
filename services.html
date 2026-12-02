@@ -7,37 +7,51 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0055A4">
+    <meta name="theme-color" content="#1E568A">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Polices harmonisées : Outfit (titres) & Inter (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --azur: #0055A4;      
-            --sinople: #228B22;   
-            --argent: #F8F8F8;    
-            --dark: #1a1a1a;
-            --header-h: 80px;
-            --menu-h: 50px;
-            --accent-red: #ff4757;
-            --font-titres: 'Amatic SC', cursive;
+            --azur: #1E568A;
+            --azur-light: #EBF2F8;
+            --sinople: #2E6F40;
+            --sinople-hover: #235732;
+            --argent: #FAF9F6;
+            --dark: #262A2E;
+            --text-muted: #525860;
+            --header-h: 76px;
+            --menu-h: 48px;
+            --accent-red: #C83E4D;
+            --accent-amber: #E5A93C;
+            --accent-sky: #6EC1D8;
+            --font-titres: 'Outfit', sans-serif;
+            --font-texte: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-      body { 
+        body { 
             margin: 0; 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            color: #333; 
+            font-family: var(--font-texte);
+            font-size: 16.5px;
+            color: var(--dark); 
             overflow-x: hidden; 
-            line-height: 1.6; 
+            line-height: 1.65; 
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* AJOUTE CE BLOC JUSTE ICI : */
         h1, h2, h3, h4, .section-title {
             font-family: var(--font-titres) !important;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
         }
 
-      /* Fond Parallax (compatible iOS Safari) */
+        /* Fond Parallax (compatible iOS Safari) */
         #bg-parallax {
             position: fixed;
             top: 0;
@@ -49,86 +63,154 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-color: #333;
+            background-color: #262A2E;
         }
         
         /* BANDEAU SUPÉRIEUR */
         .top-header { 
-            background: rgba(26, 26, 26, 0.55) !important; 
-            backdrop-filter: blur(10px);
+            background: rgba(24, 34, 46, 0.78) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             height: var(--header-h); 
-            display: flex; align-items: center; 
+            display: flex; 
+            align-items: center; 
             padding-left: 240px; 
             padding-right: 30px;
-            position: fixed; top: 0; left: 0; right: 0; z-index: 2000; border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 2000; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12); 
             transition: background 0.3s ease;
         }
 
         .welcome-title { 
-            color: #f8f8f8; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin: 0; 
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; 
+            color: var(--argent); 
+            font-size: 1.65rem; 
+            font-weight: 700; 
+            text-transform: none; 
+            letter-spacing: 0.4px; 
+            margin: 0; 
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            white-space: nowrap; 
         }
 
         /* LIENS DU TOP HEADER */
         .top-right-link { margin-left: auto; }
-        .nav-link-top { color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.5px; transition: 0.3s; text-shadow: -1px -1px 0 #1a1a1a, 1px -1px 0 #1a1a1a, -1px 1px 0 #1a1a1a, 1px 1px 0 #1a1a1a, 0px 2px 4px rgba(0, 0, 0, 0.8); }
-        .nav-link-idea { color: #ffbc00 !important; }
-        .nav-link-allo { color: #55b4d4 !important; }
-        .nav-link-idea:hover, .nav-link-allo:hover { filter: brightness(1.2); }
+        .nav-link-top { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            text-transform: none; 
+            font-size: 0.88rem; 
+            letter-spacing: 0.3px; 
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: 0.25s ease; 
+            text-shadow: none; 
+        }
+        .nav-link-idea { color: var(--accent-amber) !important; }
+        .nav-link-allo { color: var(--accent-sky) !important; }
+        .nav-link-idea:hover, .nav-link-allo:hover { 
+            background: rgba(255, 255, 255, 0.16);
+            filter: brightness(1.08); 
+        }
         
         /* BARRE MENU PRINCIPAL */
         .sub-header { 
-            background: rgba(42, 42, 42, 0.55) !important; 
-            backdrop-filter: blur(10px);
+            background: rgba(32, 45, 60, 0.75) !important; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             height: var(--menu-h); 
-            display: flex; justify-content: center; align-items: center; 
-            position: fixed; top: var(--header-h); left: 0; right: 0; 
-            z-index: 1900; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-bottom: 3px solid var(--azur); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: fixed; 
+            top: var(--header-h); 
+            left: 0; 
+            right: 0; 
+            z-index: 1900; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15); 
         }
 
-       .nav-menu { 
-    display: flex; 
-    align-items: center; 
-    gap: 25px; 
-    justify-content: center; 
-    width: 100%; 
-    padding-left: 0; 
-    padding-right: 0; 
-    box-sizing: border-box; 
-}
+        .nav-menu { 
+            display: flex; 
+            align-items: center; 
+            gap: 18px; 
+            justify-content: center; 
+            width: 100%; 
+            padding-left: 0; 
+            padding-right: 0; 
+            box-sizing: border-box; 
+        }
 
         .nav-link { 
-            color: white; text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 15px; padding: 5px 8px; transition: 0.3s; text-shadow: 0 2px 4px rgba(0,0,0,0.8); display: inline-flex; align-items: center; 
+            color: rgba(255, 255, 255, 0.92); 
+            text-decoration: none; 
+            font-weight: 600; 
+            text-transform: none; 
+            font-size: 0.92rem; 
+            letter-spacing: 0.2px;
+            padding: 6px 14px; 
+            border-radius: 6px;
+            transition: 0.25s ease; 
+            text-shadow: none; 
+            display: inline-flex; 
+            align-items: center; 
         }
 
         .nav-link:hover, .nav-link.active { 
-            color: var(--sinople); 
-            border-bottom: 3px solid var(--sinople);
+            color: #ffffff; 
+            background: rgba(255, 255, 255, 0.14);
         }
 
         .mobile-only-link { display: none !important; }
 
         /* GRAND BLASON */
         .logo-box { 
-            position: fixed; top: 5px; left: 20px; z-index: 3000; width: 180px; 
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); transition: 0.3s;
+            position: fixed; 
+            top: 5px; 
+            left: 20px; 
+            z-index: 3000; 
+            width: 175px; 
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4)); 
+            transition: 0.3s;
         }
 
         .logo-box img { width: 100%; height: auto; }
 
         /* ICÔNE HAMBURGER */
         .burger-icon {
-            display: none; flex-direction: column; justify-content: space-between; width: 35px; height: 25px; cursor: pointer; position: absolute; right: 25px; top: 27px; z-index: 3100;
+            display: none; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            width: 32px; 
+            height: 22px; 
+            cursor: pointer; 
+            position: absolute; 
+            right: 25px; 
+            top: 27px; 
+            z-index: 3100;
         }
 
         .burger-icon span {
-            display: block; height: 4px; width: 100%; background-color: white; border-radius: 4px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            display: block; 
+            height: 3px; 
+            width: 100%; 
+            background-color: white; 
+            border-radius: 4px; 
+            transition: 0.3s; 
         }
 
-        .burger-icon.active span:nth-child(1) { transform: translateY(10.5px) rotate(45deg); }
+        .burger-icon.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
         .burger-icon.active span:nth-child(2) { opacity: 0; }
-        .burger-icon.active span:nth-child(3) { transform: translateY(-10.5px) rotate(-45deg); }
+        .burger-icon.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
 
         /* CONTENEUR PRINCIPAL */
         .main-content { 
@@ -140,56 +222,207 @@
         .hero-spacer { height: 40px; display: flex; align-items: flex-end; justify-content: center; }
 
         /* SYSTÈME DE CARTES DE NAVIGATION INTERNE (Sommaire) */
-       .quick-links { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; max-width: 1100px; margin: -50px auto 450px; padding: 0 20px; position: relative; z-index: 60; 
+        .quick-links { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); 
+            gap: 16px; 
+            max-width: 1080px; 
+            margin: -50px auto 450px; 
+            padding: 0 20px; 
+            position: relative; 
+            z-index: 60; 
         }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-top: 10px;
+            }
+            .quick-links {
+                margin-bottom: 300px;
+            }
+        }
+
         .link-card { 
-            background: white; padding: 20px 10px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-decoration: none; color: var(--dark); font-weight: 800; text-transform: uppercase; font-size: 0.8rem; text-align: center; border-bottom: 4px solid var(--azur); display: flex; flex-direction: column; align-items: center; gap: 8px; transition: 0.3s; 
+            background: rgba(255, 255, 255, 0.92); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px 14px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-bottom: 4px solid var(--azur); 
+            box-shadow: 0 10px 25px rgba(24, 34, 46, 0.12); 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.92rem; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 10px; 
+            transition: 0.25s ease; 
         }
 
         .link-card:hover { 
-            transform: translateY(-5px); border-color: var(--sinople); box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: translateY(-4px); 
+            border-bottom-color: var(--sinople); 
+            box-shadow: 0 14px 30px rgba(24, 34, 46, 0.16);
         }
 
-        .link-card i { font-size: 1.6rem; color: var(--azur); }
+        .link-card i { font-size: 1.5rem; color: var(--azur); transition: color 0.25s ease; }
         .link-card:hover i { color: var(--sinople); }
 
-        /* CONTENEUR BLANC DU CONTENU */
-        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; background: rgba(248, 248, 248, 0.65); backdrop-filter: blur(10px); border-radius: 20px; box-sizing: border-box; 
-                   }
+        /* CONTENEUR DU CONTENU */
+        .container { 
+            max-width: 1080px; 
+            margin: 0 auto; 
+            padding: 48px 32px; 
+            background: rgba(250, 249, 246, 0.88); 
+            backdrop-filter: blur(14px); 
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(24, 34, 46, 0.14);
+            box-sizing: border-box; 
+        }
 
-        .section-padding { padding: 60px 0 40px; border-bottom: 1px solid #eee; scroll-margin-top: 150px; }
+        .section-padding { 
+            padding: 52px 0 44px; 
+            border-bottom: 1px solid rgba(38, 42, 46, 0.08); 
+            scroll-margin-top: 150px; 
+        }
 
-        .section-title { font-size: 4rem; color: var(--dark); margin-bottom: 20px; text-transform: uppercase; font-weight: 900; text-align: center; }
+        .section-padding:first-child {
+            padding-top: 16px;
+        }
+
+        .section-title { 
+            font-size: clamp(1.85rem, 3vw, 2.3rem); 
+            color: var(--dark); 
+            margin-top: 0;
+            margin-bottom: 24px; 
+            text-transform: none; 
+            font-weight: 700; 
+            text-align: center; 
+        }
 
         .service-placeholder {
-            background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border-left: 5px solid #ccc; text-align: left; margin-top: 15px;
+            background: rgba(255, 255, 255, 0.94); 
+            padding: 32px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(38, 42, 46, 0.06);
+            border-left: 4px solid var(--azur); 
+            box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06); 
+            text-align: left; 
+            margin-top: 16px;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-titres);
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
         }
 
         /* --- BOUTON RETOUR EN HAUT --- */
         #back-to-top { 
-            position: fixed; bottom: 25px; right: 25px; background: var(--sinople); color: white; padding: 12px 20px; border-radius: 30px; display: none; align-items: center; gap: 8px; cursor: pointer; z-index: 5000; border: 2px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; transition: transform 0.2s, background 0.2s;
+            position: fixed; 
+            bottom: 25px; 
+            right: 25px; 
+            background: var(--sinople); 
+            color: white; 
+            padding: 12px 20px; 
+            border-radius: 30px; 
+            display: none; 
+            align-items: center; 
+            gap: 8px; 
+            cursor: pointer; 
+            z-index: 5000; 
+            border: 2px solid rgba(255, 255, 255, 0.85); 
+            box-shadow: 0 6px 18px rgba(24, 34, 46, 0.22); 
+            font-family: var(--font-titres);
+            font-weight: 600; 
+            font-size: 0.9rem; 
+            letter-spacing: 0.3px; 
+            transition: transform 0.2s, background 0.2s;
         }
-        #back-to-top:hover { transform: translateY(-3px); background: #1a6e1a; }
+        #back-to-top:hover { transform: translateY(-3px); background: var(--sinople-hover); }
 
-        footer { background: var(--dark); color: #ccc; padding: 40px 0 30px; border-top: 8px solid var(--azur); text-align: center; position: relative; z-index: 10;}
+        footer { 
+            background: #1C242E; 
+            color: #B8C0C8; 
+            padding: 50px 0 30px; 
+            border-top: 5px solid var(--azur); 
+            text-align: center; 
+            position: relative; 
+            z-index: 10;
+        }
 
         /* RESPONSIVE MOBILE */
         @media (max-width: 1150px) {
             .burger-icon { display: flex !important; }
             .top-left-link, .top-right-link { display: none !important; }
             .mobile-only-link { display: flex !important; margin-top: 15px; }
-            .sub-header { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; pointer-events: none; }
+            .sub-header { 
+                background: transparent !important; 
+                border: none !important; 
+                box-shadow: none !important; 
+                backdrop-filter: none !important; 
+                -webkit-backdrop-filter: none !important;
+                pointer-events: none; 
+            }
             
-            .nav-menu { pointer-events: auto !important; flex-direction: column !important; position: fixed !important; top: 0 !important; right: -300px; width: 250px !important; height: 100vh !important; background: rgba(26, 26, 26, 0.95) !important; backdrop-filter: blur(15px) !important; padding-top: 100px !important; padding-left: 0 !important; padding-right: 0 !important; transition: 0.3s !important; border-left: 3px solid var(--azur) !important; align-items: flex-start !important; z-index: 2500; }
+            .nav-menu { 
+                pointer-events: auto !important; 
+                flex-direction: column !important; 
+                position: fixed !important; 
+                top: 0 !important; 
+                right: -300px; 
+                width: 260px !important; 
+                height: 100vh !important; 
+                background: rgba(24, 34, 46, 0.96) !important; 
+                backdrop-filter: blur(15px) !important; 
+                -webkit-backdrop-filter: blur(15px) !important;
+                padding-top: 100px !important; 
+                padding-left: 0 !important; 
+                padding-right: 0 !important; 
+                transition: 0.3s !important; 
+                border-left: 3px solid var(--azur) !important; 
+                align-items: flex-start !important; 
+                gap: 0 !important;
+                z-index: 2500; 
+                overflow-y: auto;
+            }
             .nav-menu.active { right: 0 !important; }
-            .nav-link { font-size: 1.1rem !important; padding: 20px 30px !important; width: 100% !important; border-bottom: 1px solid rgba(255,255,255,0.1) !important; box-sizing: border-box !important; }
+            .nav-link { 
+                font-size: 1.05rem !important; 
+                padding: 15px 30px !important; 
+                width: 100% !important; 
+                border-bottom: 1px solid rgba(255,255,255,0.08) !important; 
+                border-radius: 0 !important;
+                box-sizing: border-box !important; 
+            }
             
-            .logo-box { width: 100px !important; top: 10px !important; left: 10px !important; }
-            .welcome-title { position: static !important; transform: none !important; font-size: 1.3rem !important; margin-left: 110px !important; text-align: left; white-space: normal; }
+            .logo-box { width: 96px !important; top: 10px !important; left: 10px !important; }
+            .welcome-title { position: static !important; transform: none !important; font-size: 1.25rem !important; margin-left: 112px !important; text-align: left; white-space: normal; }
             .top-header { justify-content: flex-start; padding-left: 0; padding-right: 0; }
             .hero-spacer { height: 120px !important; }
             .quick-links { margin-top: 20px !important; }
+            .container { padding: 32px 18px; border-radius: 18px; }
+            .service-placeholder { padding: 24px 18px; }
         }
     </style>
 </head>
@@ -205,31 +438,33 @@
         </div>
         
         <div class="top-left-link">
-            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
+            <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
         </div>
         
         <h1 class="welcome-title">Bienvenue à Boisset</h1>
         
         <div class="top-right-link">
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </header>
 
     <nav class="sub-header">
         <div class="nav-menu" id="mobileMenu">
-           <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
-<a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
-<a href="services.html" class="nav-link active" onclick="toggleMenu()">Services</a>
-<a href="activites.html" class="nav-link" onclick="toggleMenu()">Activités</a>
-<a href="vie-locale.html" class="nav-link" onclick="toggleMenu()">Vie locale</a>
+            <a href="index.html" class="nav-link" onclick="toggleMenu()">Accueil</a>
+            <a href="mairie.html" class="nav-link" onclick="toggleMenu()">Mairie</a>
+            <a href="services.html" class="nav-link active" onclick="toggleMenu()">Services</a>
+            <a href="activites.html" class="nav-link" onclick="toggleMenu()">Activités</a>
+            <a href="vie-locale.html" class="nav-link" onclick="toggleMenu()">Vie locale</a>
             
-            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 5px;"></i>Boîte à Idées</a>
-            <a href="https://www.alloboisset.fr" target="_blank" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 5px;"></i>AlloBoisset</a>
+            <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </nav>
 
     <div class="logo-box">
-        <img src="blason.png" alt="Blason de Boisset">
+        <a href="index.html">
+            <img src="blason.png" alt="Blason de Boisset">
+        </a>
     </div>
 
     <button id="back-to-top" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i> Retour en haut</button>
@@ -252,24 +487,23 @@
             <section id="location-salles" class="section-padding">
                 <h2 class="section-title">Location de salles</h2>
                 <div class="service-placeholder">
-                    <p style="text-align: center; color: #777; font-style: italic; margin: 0;">
+                    <p style="text-align: center; color: var(--text-muted); font-style: italic; margin: 0;">
                         [Section en attente : Nous y déplacerons prochainement le calendrier de réservation Supabase et les tarifs.]
                     </p>
                 </div>
             </section>
 
             <section id="ecole-publique" class="section-padding">
-                                <h2 class="section-title">ÉCOLE PUBLIQUE</h2>
+                <h2 class="section-title">École Publique</h2>
 
                 <!-- Photo de l'école -->
-                <div style="text-align: center; margin: 2rem auto; max-width: 800px;">
-                    <img src="ecole.png" alt="Cour de récréation de l'école publique de Boisset" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+                <div style="text-align: center; margin: 1.5rem auto 2rem; max-width: 800px;">
+                    <img src="ecole.png" alt="Cour de récréation de l'école publique de Boisset" style="max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 28px rgba(24, 34, 46, 0.12);">
                 </div>
 
-                <!-- Ta carte blanche avec les noms commence juste ici -->
-
+                <!-- Carte avec les noms -->
                 <div class="service-placeholder" style="border-left-color: var(--sinople);">
-                    <ul style="list-style: none; padding: 0; text-align: center; font-size: 1.1rem; line-height: 1.8; margin: 0; color: var(--dark);">
+                    <ul style="list-style: none; padding: 0; text-align: center; font-size: 1.05rem; line-height: 1.9; margin: 0; color: var(--dark);">
                         <li><strong>École :</strong> Mélanie Perbet</li>
                         <li><strong>École :</strong> Thiphaine Jalabert</li>
                         <li><strong>École :</strong> Arnaud Beurion</li>
@@ -281,73 +515,73 @@
                 <h2 class="section-title">CCAS</h2>
                 <div class="service-placeholder">
                     <div style="text-align: center;">
-                <p style="margin-bottom: 18px; color: #333; line-height: 1.6;">
-                    Le <strong>Centre Communal d'Action Sociale (CCAS)</strong> accompagne les habitants de Boisset dans leurs démarches sociales et d'aide de proximité.
-                </p>
-                <a href="https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/haute-loire/6cdd05d9-a9ee-4594-9b7f-72a48cd7d213" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 12px 24px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 85, 164, 0.25);">
-                    <i class="fa-solid fa-building-columns"></i> Consulter la fiche officielle sur Service-Public.fr <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
-                </a>
-            </div>
+                        <p style="margin-top: 0; margin-bottom: 22px; color: var(--text-muted); line-height: 1.65;">
+                            Le <strong style="color: var(--dark);">Centre Communal d'Action Sociale (CCAS)</strong> accompagne les habitants de Boisset dans leurs démarches sociales et d'aide de proximité.
+                        </p>
+                        <a href="https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/haute-loire/6cdd05d9-a9ee-4594-9b7f-72a48cd7d213" target="_blank" rel="noopener noreferrer" class="btn-pill" style="background: var(--azur); box-shadow: 0 4px 14px rgba(30, 86, 138, 0.22);">
+                            <i class="fa-solid fa-building-columns"></i> Consulter la fiche officielle sur Service-Public.fr <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                        </a>
+                    </div>
                 </div>
             </section>
 
             <section id="sante" class="section-padding">
                 <h2 class="section-title">Santé & Numéros Utiles</h2>
-                <div class="service-placeholder" style="border-left-color: var(--sinople); text-align: center; padding: 30px;">
-                    <p style="font-size: 1.1rem; color: var(--dark); margin-bottom: 15px;">👨‍⚕️ <strong>Médecin (St-Pal) :</strong> <a href="tel:0471613225" style="color: var(--azur); text-decoration: none; font-weight: bold;">04 71 61 32 25</a> (Dr Anaïs Rodriguez)</p>
-                    <p style="font-size: 1.1rem; color: var(--dark); margin-bottom: 15px;">💊 <strong>Pharmacie :</strong> <a href="tel:0471613049" style="color: var(--azur); text-decoration: none; font-weight: bold;">04 71 61 30 49</a> (Pérez-Desbrun)</p>
-                    <p style="font-size: 1.1rem; color: var(--accent-red); font-weight: bold; margin: 0;">🚑 <strong>Urgences :</strong> 15 / 112 / 18</p>
+                <div class="service-placeholder" style="border-left-color: var(--sinople); text-align: center;">
+                    <p style="font-size: 1.05rem; color: var(--dark); margin-top: 0; margin-bottom: 14px;">👨‍⚕️ <strong>Médecin (St-Pal) :</strong> <a href="tel:0471613225" style="color: var(--azur); text-decoration: none; font-weight: 700;">04 71 61 32 25</a> (Dr Anaïs Rodriguez)</p>
+                    <p style="font-size: 1.05rem; color: var(--dark); margin-bottom: 14px;">💊 <strong>Pharmacie :</strong> <a href="tel:0471613049" style="color: var(--azur); text-decoration: none; font-weight: 700;">04 71 61 30 49</a> (Pérez-Desbrun)</p>
+                    <p style="font-size: 1.05rem; color: var(--accent-red); font-weight: 700; margin: 0;">🚑 <strong>Urgences :</strong> 15 / 112 / 18</p>
                 </div>
             </section>
 
             <section id="eau-assainissement" class="section-padding">
                 <h2 class="section-title">Eau & Assainissement</h2>
                 <div class="service-placeholder" style="text-align: center;">
-                    <a href="https://www.sgev.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-bottom: 15px;">
-                        <img src="Logo1_EPS_hd.png" alt="SGEV Logo" style="max-height: 120px; width: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); transition: transform 0.2s;">
+                    <a href="https://www.sgev.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-bottom: 16px;">
+                        <img src="Logo1_EPS_hd.png" alt="SGEV Logo" style="max-height: 120px; width: auto; filter: drop-shadow(0 4px 8px rgba(24, 34, 46, 0.1)); transition: transform 0.2s;">
                     </a>
-                    <p style="font-size: 1.1rem; color: var(--dark); margin: 0;">
+                    <p style="font-size: 1.05rem; color: var(--dark); margin: 0;">
                         Le syndicat de gestion des eaux du Velay (SGEV).<br>
-                        <strong>Toutes vos démarches sur :</strong> <a href="https://www.sgev.fr/" target="_blank" style="color: var(--azur); text-decoration: none; font-weight: bold;">www.sgev.fr</a>
+                        <strong>Toutes vos démarches sur :</strong> <a href="https://www.sgev.fr/" target="_blank" rel="noopener noreferrer" style="color: var(--azur); text-decoration: none; font-weight: 700;">www.sgev.fr</a>
                     </p>
                 </div>
             </section>
 
-            <section id="dechets" class="section-padding" style="border-bottom: none;">
+            <section id="dechets" class="section-padding" style="border-bottom: none; padding-bottom: 16px;">
                 <h2 class="section-title">Déchets</h2>
                 <div class="service-placeholder" style="border-left-color: var(--sinople);">
                     <div style="text-align: left; color: var(--dark); line-height: 1.65;">
-                <p style="margin-top: 0; margin-bottom: 18px; text-align: center;">
-                    La collecte des déchets est assurée par la <strong>Communauté de Communes Marches du Velay Rochebaron</strong> (bacs et points d'apport volontaire) et le traitement par le <strong>SYMPTTOM</strong>. Le brûlage des déchets verts est interdit toute l'année (amende jusqu'à 450&nbsp;€).
-                </p>
+                        <p style="margin-top: 0; margin-bottom: 20px; text-align: center; color: var(--text-muted);">
+                            La collecte des déchets est assurée par la <strong style="color: var(--dark);">Communauté de Communes Marches du Velay Rochebaron</strong> (bacs et points d'apport volontaire) et le traitement par le <strong style="color: var(--dark);">SYMPTTOM</strong>. Le brûlage des déchets verts est interdit toute l'année (amende jusqu'à 450&nbsp;€).
+                        </p>
 
-                <div style="background: #f8fafc; border-left: 4px solid var(--sinople); border-radius: 6px; padding: 15px 18px; margin-bottom: 18px;">
-                    <p style="margin: 0 0 8px; font-weight: 700; color: var(--sinople);">
-                        <i class="fa-solid fa-recycle"></i> Déchetterie la plus proche : Saint-Pal-de-Chalencon (4 km)
-                    </p>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem;">
-                        <li><strong>Adresse :</strong> Lieu-dit Trespeyres, 43500 Saint-Pal-de-Chalencon</li>
-                        <li><strong>Hiver (1<sup>er</sup> nov. – 31 mars) :</strong> vendredi de 14h00 à 17h00</li>
-                        <li><strong>Été (1<sup>er</sup> avr. – 31 oct.) :</strong> vendredi de 14h00 à 17h00 et samedi de 9h00 à 12h00</li>
-                        <li><strong>Autres déchetteries SYMPTTOM :</strong> Monistrol-sur-Loire, Bas-en-Basset, Retournac, Yssingeaux</li>
-                    </ul>
-                </div>
+                        <div style="background: rgba(46, 111, 64, 0.06); border-left: 4px solid var(--sinople); border-radius: 12px; padding: 18px 22px; margin-bottom: 20px;">
+                            <p style="margin: 0 0 10px; font-family: var(--font-titres); font-weight: 700; font-size: 1.05rem; color: var(--sinople);">
+                                <i class="fa-solid fa-recycle"></i> Déchetterie la plus proche : Saint-Pal-de-Chalencon (4 km)
+                            </p>
+                            <ul style="margin: 0; padding-left: 20px; font-size: 0.95rem; color: var(--dark);">
+                                <li style="margin-bottom: 4px;"><strong>Adresse :</strong> Lieu-dit Trespeyres, 43500 Saint-Pal-de-Chalencon</li>
+                                <li style="margin-bottom: 4px;"><strong>Hiver (1<sup>er</sup> nov. – 31 mars) :</strong> vendredi de 14h00 à 17h00</li>
+                                <li style="margin-bottom: 4px;"><strong>Été (1<sup>er</sup> avr. – 31 oct.) :</strong> vendredi de 14h00 à 17h00 et samedi de 9h00 à 12h00</li>
+                                <li><strong>Autres déchetteries SYMPTTOM :</strong> Monistrol-sur-Loire, Bas-en-Basset, Retournac, Yssingeaux</li>
+                            </ul>
+                        </div>
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; font-size: 0.95rem; margin-bottom: 20px;">
-                    <span><strong>CC Marches du Velay Rochebaron :</strong> <a href="tel:0471617434" style="color: var(--azur); font-weight: bold; text-decoration: none;">04 71 61 74 34</a></span>
-                    <span>•</span>
-                    <span><strong>SYMPTTOM :</strong> <a href="tel:0471755757" style="color: var(--azur); font-weight: bold; text-decoration: none;">04 71 75 57 57</a> (lun–ven, 9h–12h / 13h30–17h)</span>
-                </div>
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 0.95rem; margin-bottom: 22px;">
+                            <span><strong>CC Marches du Velay Rochebaron :</strong> <a href="tel:0471617434" style="color: var(--azur); font-weight: 700; text-decoration: none;">04 71 61 74 34</a></span>
+                            <span style="color: var(--text-muted);">•</span>
+                            <span><strong>SYMPTTOM :</strong> <a href="tel:0471755757" style="color: var(--azur); font-weight: 700; text-decoration: none;">04 71 75 57 57</a> (lun–ven, 9h–12h / 13h30–17h)</span>
+                        </div>
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-                    <a href="https://www.sympttom.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--sinople); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);">
-                        <i class="fa-solid fa-dumpster"></i> Consignes &amp; déchetteries (SYMPTTOM) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                    </a>
-                    <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: var(--azur); color: white; text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 11px 20px; border-radius: 30px; box-shadow: 0 3px 10px rgba(0, 85, 164, 0.2);">
-                        <i class="fa-solid fa-truck"></i> Collecte &amp; bacs (CC Marches du Velay) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
-                    </a>
-                </div>
-            </div>
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+                            <a href="https://www.sympttom.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill" style="background: var(--sinople); box-shadow: 0 4px 12px rgba(46, 111, 64, 0.22);">
+                                <i class="fa-solid fa-dumpster"></i> Consignes &amp; déchetteries (SYMPTTOM) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                            </a>
+                            <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" class="btn-pill" style="background: var(--azur); box-shadow: 0 4px 12px rgba(30, 86, 138, 0.22);">
+                                <i class="fa-solid fa-truck"></i> Collecte &amp; bacs (CC Marches du Velay) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -357,14 +591,14 @@
         <div style="height: 450px; background: transparent; width: 100%; position: relative; z-index: 1;"></div>
 
         <footer>
-            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.85rem; color:#888; line-height: 1.6;">
-                <h4 style="color: #ccc; font-size: 2rem; margin-bottom: 10px;">🔒 Vos données, en toute confiance</h4>
+            <div style="max-width: 800px; margin: 0 auto; text-align:center; padding:30px 20px; font-size:0.88rem; color:#9BA5B0; line-height: 1.65;">
+                <h4 style="color: #E2E8F0; font-size: 1.35rem; font-weight: 600; margin-bottom: 12px;">🔒 Vos données, en toute confiance</h4>
                 <p style="margin-bottom: 20px;">
                     Nous respectons votre vie privée avec la plus grande exigence. Les données éventuellement collectées sur ce site (via les formulaires de contact) le sont uniquement dans un cadre strictement nécessaire à son fonctionnement et à la gestion de vos demandes.<br>
                     Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données à tout moment en contactant la mairie.<br>
                     Aucune information personnelle n’est vendue, ni partagée à des tiers sans votre consentement.
                 </p>
-                <hr style="border: none; border-top: 1px solid #444; margin: 20px auto; width: 50%;">
+                <hr style="border: none; border-top: 1px solid rgba(255, 255, 255, 0.12); margin: 22px auto; width: 50%;">
                 &copy; 2026 Commune de Boisset (43) - Tous droits réservés.<br>Développement par <strong>TaporDigital</strong>. Siret : 390 724 243 00022
             </div>
         </footer>
