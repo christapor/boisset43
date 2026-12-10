@@ -1,5 +1,13 @@
 User-agent: *
 Disallow: /jourdane-backoffice-2026-tk42.html
+Disallow: /edit.html
+Disallow: /login.html
+Disallow: /merci.html
+Disallow: /context.md
+Disallow: /liste.txt
+Disallow: /default_index.html
 
 # Autoriser tout le reste
 Allow: /
+
+Sitemap: https://boisset43.fr/sitemap.xml
