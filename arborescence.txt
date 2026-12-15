@@ -1,0 +1,171 @@
+Structure du dossier pour le volume Data-1To-Asus
+Racine : D:\DEPOTS\Boisset43-12-2026
+Le numéro de série du volume est 94DD-C1DE
+D:.
+|   .gitignore
+|   .htaccess
+|   656853561_1244272644558451_3509135772297773004_n(1).jpg
+|   656853561_1244272644558451_3509135772297773004_n.jpg
+|   695708408_1280814380904277_2141397248439071797_n.jpg
+|   696728190_1280814564237592_560818273195526436_n.jpg
+|   696832359_1280814424237606_1407277743644065471_n.jpg
+|   697128563_1280814240904291_5017184660947389132_n.jpg
+|   697792496_1280814314237617_6672428488757484404_n.jpg
+|   721035617_1307490001570048_2232635019565561669_n.jpg
+|   721035849_1307489914903390_1830384219081642237_n.jpg
+|   721348175_1307489854903396_8434532602912462201_n.jpg
+|   721387163_1307490058236709_7204461003511158690_n.jpg
+|   723987956_1307489778236737_9038058471182625765_n.jpg
+|   activites.html
+|   apple-touch-icon.png
+|   arbo.cmd
+|   arborescence.txt
+|   blason-propre.png
+|   blason.png
+|   blason.png.old
+|   cerfa_mariage.pdf
+|   conseil.webp
+|   context.md
+|   couleedelave.png
+|   default_index.html
+|   demande_dacte.pdf
+|   ecole.png
+|   edit.html
+|   favicon.png
+|   fond.jpeg
+|   index.html
+|   jourdane-backoffice-2026-tk42.html
+|   LCqvjOAxZBm.webp
+|   liste.txt
+|   login.html
+|   logo-192.png
+|   logo-512.png
+|   logo-boisset.png
+|   Logo1_EPS_hd.png
+|   mairie.html
+|   mairie1.png
+|   marche.png
+|   merci.html
+|   robots.txt
+|   services.html
+|   sitemap.xml
+|   unnamed(1).png
+|   unnamed(2).png
+|   unnamed(3).png
+|   unnamed(4).png
+|   unnamed(5).png
+|   unnamed(6).png
+|   unnamed.png
+|   vie-locale.html
+|   
++---.git
+|   |   config
+|   |   description
+|   |   FETCH_HEAD
+|   |   HEAD
+|   |   index
+|   |   ORIG_HEAD
+|   |   packed-refs
+|   |   
+|   +---branches
+|   +---hooks
+|   |       applypatch-msg.sample
+|   |       commit-msg.sample
+|   |       fsmonitor-watchman.sample
+|   |       post-update.sample
+|   |       pre-applypatch.sample
+|   |       pre-commit.sample
+|   |       pre-merge-commit.sample
+|   |       pre-push.sample
+|   |       pre-rebase.sample
+|   |       pre-receive.sample
+|   |       prepare-commit-msg.sample
+|   |       push-to-checkout.sample
+|   |       sendemail-validate.sample
+|   |       update.sample
+|   |       
+|   +---info
+|   |       exclude
+|   |       
+|   +---logs
+|   |   |   HEAD
+|   |   |   
+|   |   \---refs
+|   |       +---heads
+|   |       |       main
+|   |       |       
+|   |       \---remotes
+|   |           \---origin
+|   |                   HEAD
+|   |                   main
+|   |                   
+|   +---objects
+|   |   +---03
+|   |   |       c88fd7a391ed2c4dd8b179016cd9b95923df88
+|   |   |       
+|   |   +---06
+|   |   |       650c5666562fc774ca7ebb57b9dfcf5b9ca348
+|   |   |       
+|   |   +---32
+|   |   |       86b2471f15fa9c7e1a41b5166fcd38e0d0115b
+|   |   |       ad0a7097b2fb4c6e87dffcdc89b2f785a20117
+|   |   |       
+|   |   +---34
+|   |   |       d1d5ce7bbd8a9d1bb1055821bb08ab5cc09a31
+|   |   |       
+|   |   +---41
+|   |   |       88e7a9730f16ff751937097945e2548049e785
+|   |   |       
+|   |   +---51
+|   |   |       716413540f56f9a5a69972cdeecd2a1fa5ba06
+|   |   |       
+|   |   +---52
+|   |   |       33a681990e5785cf567ccfcb024b630442c37b
+|   |   |       
+|   |   +---55
+|   |   |       2d8316cef1f5c76d7a2be561ed315f2f679219
+|   |   |       
+|   |   +---57
+|   |   |       df2fc6452d5eae14e82cd04d09e8cda03b3567
+|   |   |       
+|   |   +---5a
+|   |   |       a1ab3b8c6ff63aaee63aaea3a4447aa350a35c
+|   |   |       
+|   |   +---6b
+|   |   |       5416425a3fbfcd9fb883c1de70bf50b9a235bc
+|   |   |       
+|   |   +---86
+|   |   |       3b2bb46eafd7e7913e299e9c4c8e072d4d971f
+|   |   |       
+|   |   +---b2
+|   |   |       27a7b253a9e1607c3e1633afec79729d339297
+|   |   |       
+|   |   +---b3
+|   |   |       c674dd758f01da2a91287e1ab723014448403e
+|   |   |       
+|   |   +---c9
+|   |   |       b38db132321fb2de1f420852db65c0c8f87bf1
+|   |   |       
+|   |   +---d5
+|   |   |       f1c496e0db581d7938a86cc7eacf8ccea55568
+|   |   |       
+|   |   +---f2
+|   |   |       370c6befc3c2b3c0ff1face708101ded196743
+|   |   |       
+|   |   +---info
+|   |   \---pack
+|   |           pack-4f0c215f74a470c07edf87dd978c1a2a309890e7.idx
+|   |           pack-4f0c215f74a470c07edf87dd978c1a2a309890e7.pack
+|   |           pack-4f0c215f74a470c07edf87dd978c1a2a309890e7.rev
+|   |           
+|   \---refs
+|       +---heads
+|       |       main
+|       |       
+|       +---remotes
+|       |   \---origin
+|       |           HEAD
+|       |           main
+|       |           
+|       \---tags
+\---.quarantaine
