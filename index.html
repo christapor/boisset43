@@ -846,5 +846,11 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="js/carte-boisset.js"></script>
     <script>document.addEventListener("DOMContentLoaded", function () { initCarteBoisset("carte-accueil", "all"); });</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+  }
+</script>
 </body>
 </html>
+
