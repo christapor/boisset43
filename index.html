@@ -169,8 +169,13 @@
         }
 
         /* LIENS DU TOP HEADER */
-        .top-right-link { 
-            margin-left: auto; 
+        .top-left-link, .top-right-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .top-right-link {
+            margin-left: auto;
         }
         
         .nav-link-top { 
@@ -526,6 +531,7 @@
         }
     </style>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f050cc25-1899-481c-9045-481351f39712"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 </head>
 <body>
 
@@ -540,11 +546,13 @@
         
         <div class="top-left-link">
             <a href="#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" class="nav-link-top" title="Communauté de communes Marches du Velay Rochebaron" style="display:inline-flex; align-items:center; gap:7px; padding:6px 12px;"><img src="logo_comcom.png" alt="Logo Marches du Velay Rochebaron" style="height:22px; width:22px; border-radius:50%; object-fit:cover; background:#fff;">ComCom</a>
         </div>
         
         <h1 class="welcome-title">Bienvenue à Boisset</h1>
         
         <div class="top-right-link">
+            <a href="#carte-interactive" class="nav-link-top" style="display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-map-location-dot"></i>Carte interactive</a>
             <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </header>
@@ -558,6 +566,8 @@
             <a href="vie-locale.html" class="nav-link" onclick="toggleMenu()">Vie locale</a>
             
             <a href="#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" class="nav-link mobile-only-link" onclick="toggleMenu()" style="align-items:center; gap:8px;"><img src="logo_comcom.png" alt="Logo Marches du Velay Rochebaron" style="height:20px; width:20px; border-radius:50%; object-fit:cover; background:#fff;">Marches du Velay Rochebaron</a>
+            <a href="#carte-interactive" class="nav-link mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-map-location-dot" style="margin-right: 6px;"></i>Carte interactive</a>
             <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </nav>
@@ -664,20 +674,11 @@
                 </div>
             </section>
 
-            <section style="margin: 48px auto; max-width: 1080px; padding: 0;">
+            <section id="carte-interactive" style="scroll-margin-top: 150px; margin: 48px auto; max-width: 1080px; padding: 0;">
                 <h2 class="section-title" style="text-align: center; margin-bottom: 28px;">
-                    <i class="fa-solid fa-location-dot" style="color: var(--azur); margin-right: 10px;"></i>Où sommes-nous ?
+                    <i class="fa-solid fa-map-location-dot" style="color: var(--azur); margin-right: 10px;"></i>Carte Interactive
                 </h2>
-                <div style="border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(24, 34, 46, 0.09); border: 1px solid rgba(38, 42, 46, 0.08); line-height: 0;">
-                    <iframe 
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=3.9785%2C45.3215%2C3.9868%2C45.3258&amp;layer=mapnik&amp;marker=45.323649%2C3.982670" 
-                        width="100%" 
-                        height="450" 
-                        style="border:0;" 
-                        loading="lazy" 
-                        title="Plan d'accès à la Mairie de Boisset">
-                    </iframe>
-                </div>
+                <div id="carte-accueil"></div>
             </section>
             
             <section id="boite-idees" style="scroll-margin-top: 150px; padding: 48px 24px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 20px; margin-top: 40px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(24, 34, 46, 0.06); text-align: left;">
@@ -842,5 +843,8 @@
             if (e.target === this) closeFbModal();
         });
     </script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="js/carte-boisset.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", function () { initCarteBoisset("carte-accueil", "all"); });</script>
 </body>
 </html>

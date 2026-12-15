@@ -242,16 +242,28 @@
             lieuxPage.forEach(lieu => {
                 if (!activeCats.has(lieu.cat)) return;
                 const c = CATEGORIES[lieu.cat];
-                const lienAncre = lieu.ancre
-                    ? `<a href="${lieu.ancre}" style="display:inline-block; margin-top:8px; color:${c.color}; font-weight:700; text-decoration:none; font-size:0.84rem;">Voir la rubrique <i class="fa-solid fa-arrow-down"></i></a>`
+                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                const navUrl = isMobile
+                    ? `geo:${lieu.lat},${lieu.lng}?q=${lieu.lat},${lieu.lng}(${encodeURIComponent(lieu.nom)})`
+                    : `https://www.google.com/maps/search/?api=1&query=${lieu.lat},${lieu.lng}`;
+                const pageFiles = { mairie: "mairie.html", services: "services.html", territoire: "activites.html", "vie-locale": "vie-locale.html" };
+                const targetHref = (pageKey === "all" && lieu.pages.length > 0)
+                    ? `${pageFiles[lieu.pages[0]] || ""}${lieu.ancre || ""}`
+                    : (lieu.ancre || "");
+                const lienAncre = targetHref
+                    ? `<a href="${targetHref}" style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:8px; background:${c.color}15; color:${c.color}; font-weight:700; text-decoration:none; font-size:0.8rem;">Voir la fiche <i class="fa-solid fa-arrow-right"></i></a>`
                     : "";
+                const lienGps = `<a href="${navUrl}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:8px; background:#1e568a; color:#ffffff; font-weight:700; text-decoration:none; font-size:0.8rem;"><i class="fa-solid fa-diamond-turn-right"></i> Ouvrir une carte</a>`;
                 const marker = L.marker([lieu.lat, lieu.lng], { icon: createPin(lieu.cat) })
                     .bindPopup(`
-                        <div style="min-width:190px; font-family:inherit;">
+                        <div style="min-width:210px; font-family:inherit;">
                             <span style="display:inline-block; background:${c.color}18; color:${c.color}; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:10px; margin-bottom:4px;">${c.label}</span>
                             <div style="font-weight:700; font-size:0.98rem; color:#18222e; margin-bottom:4px;">${lieu.nom}</div>
-                            <div style="font-size:0.85rem; color:#4a5568; line-height:1.4;">${lieu.desc}</div>
-                            ${lienAncre}
+                            <div style="font-size:0.85rem; color:#4a5568; line-height:1.4; margin-bottom:10px;">${lieu.desc}</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                ${lienGps}
+                                ${lienAncre}
+                            </div>
                         </div>
                     `);
                 markersLayer.addLayer(marker);

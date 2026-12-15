@@ -100,7 +100,14 @@
         }
 
         /* LIENS DU TOP HEADER */
-        .top-right-link { margin-left: auto; }
+        .top-left-link, .top-right-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .top-right-link {
+            margin-left: auto;
+        }
         .nav-link-top { 
             color: white; 
             text-decoration: none; 
@@ -609,11 +616,13 @@
         
         <div class="top-left-link">
             <a href="index.html#boite-idees" class="nav-link-top nav-link-idea"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" class="nav-link-top" title="Communauté de communes Marches du Velay Rochebaron" style="display:inline-flex; align-items:center; gap:7px; padding:6px 12px;"><img src="logo_comcom.png" alt="Logo Marches du Velay Rochebaron" style="height:22px; width:22px; border-radius:50%; object-fit:cover; background:#fff;">ComCom</a>
         </div>
         
         <h1 class="welcome-title">Bienvenue à Boisset</h1>
         
         <div class="top-right-link">
+            <a href="index.html#carte-interactive" class="nav-link-top" style="display:inline-flex; align-items:center; gap:6px;"><i class="fa-solid fa-map-location-dot"></i>Carte interactive</a>
             <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link-top nav-link-allo"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </header>
@@ -627,6 +636,8 @@
             <a href="vie-locale.html" class="nav-link active" onclick="toggleMenu()">Vie locale</a>
             
             <a href="index.html#boite-idees" class="nav-link nav-link-idea mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i>Boîte à Idées</a>
+            <a href="https://www.marchesduvelayrochebaron.fr/" target="_blank" rel="noopener noreferrer" class="nav-link mobile-only-link" onclick="toggleMenu()" style="align-items:center; gap:8px;"><img src="logo_comcom.png" alt="Logo Marches du Velay Rochebaron" style="height:20px; width:20px; border-radius:50%; object-fit:cover; background:#fff;">Marches du Velay Rochebaron</a>
+            <a href="index.html#carte-interactive" class="nav-link mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-map-location-dot" style="margin-right: 6px;"></i>Carte interactive</a>
             <a href="https://www.alloboisset.fr" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-allo mobile-only-link" onclick="toggleMenu()"><i class="fa-solid fa-car" style="margin-right: 6px;"></i>AlloBoisset</a>
         </div>
     </nav>
